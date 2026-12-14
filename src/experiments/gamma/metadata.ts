@@ -7,8 +7,8 @@ const common = {
   status: "Ready for review" as const,
   sourceAccess: "Inspected" as const,
   neutralizedVisuals: [
-    "Gamma branding, photographs, gradients and animated promotional art become shared Blueprint surfaces and plain placeholders. Personal workspace details and the referral code are omitted.",
-    "The complete studied modal or popover is yellow, including its header, controls and footer. The two-part sidebar, composer and template row remain blue product context.",
+    "Gamma branding, photographs, gradients and animated promotional art become shared DesignStack surfaces and plain placeholders. Personal workspace details and the referral code are omitted.",
+    "The complete studied modal or popover is yellow, including its header, controls and footer. The two-part sidebar, composer and template row remain neutral product context.",
   ],
 };
 

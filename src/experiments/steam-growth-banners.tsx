@@ -310,7 +310,7 @@ export function SteamGrowthBanners({
               <Dialog>
                 <DialogTrigger asChild>
                   <button
-                    className="growth-scope queue-banner group relative block w-full overflow-hidden rounded-md border border-input bg-card text-card-foreground text-left transition-colors duration-[var(--motion-fast)] hover:bg-surface-raised focus-visible:outline-ring-inverse"
+                    className="growth-scope queue-banner group relative block w-full overflow-hidden rounded-md border border-input bg-card text-card-foreground text-left transition-colors duration-[var(--motion-fast)] hover:bg-surface-raised focus-visible:outline-ring"
                     style={designStyle}
                     {...growthTarget({
                       id: "steam-queue-entry",
@@ -440,7 +440,7 @@ export function SteamGrowthBanners({
               </section>
               <a
                 className="inline-flex min-h-10 items-center gap-2 text-foreground underline underline-offset-4"
-                href="https://github.com/anujprajapatiii/blueprint-wireframe-kit/blob/main/docs/experiments/steam-growth-banners.md"
+                href="https://github.com/anujprajapatibrowserstack/growth-pattern-collector/blob/main/docs/experiments/steam-growth-banners.md"
                 target="_blank"
                 rel="noreferrer"
               >

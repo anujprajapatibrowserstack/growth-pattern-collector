@@ -4,15 +4,13 @@ dist/
 .env*
 .DS_Store
 
-# Authenticated research originals stay on this device and out of Pages.
+# Private research originals stay on this device: never committed or built.
 local-references/
 
-# Curator source observations and local assessment drafts may be private.
+# Retired curator drafts may hold private observations; never commit.
 local-curator/
 
-# Local Cloudflare emulation state and generated worker bundles.
+# Leftovers from the retired protected Cloudflare deployment; never commit.
 .wrangler/
 .dev.vars*
-
-# GitHub Pages holds only a generated pointer to the protected site.
 pages-redirect/

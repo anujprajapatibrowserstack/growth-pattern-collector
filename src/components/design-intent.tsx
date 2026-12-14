@@ -28,8 +28,9 @@ type IntentRow = [keyof typeof fieldIcons, ReactNode];
 function CategoryLink({ id }: { id: GrowthCategoryId }) {
   return (
     <a
-      href={`?view=guide#growth-category-${id}`}
-      className="underline decoration-input underline-offset-4 hover:decoration-foreground"
+      href={`?view=experiments&goal=${id}`}
+      title={`Show all ${growthCategoryById[id].name.toLowerCase()} patterns`}
+      className="text-link underline decoration-border-strong underline-offset-4 hover:text-link-hover hover:decoration-current"
     >
       {growthCategoryById[id].name}
     </a>

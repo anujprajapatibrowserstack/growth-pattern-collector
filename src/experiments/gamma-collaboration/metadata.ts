@@ -46,7 +46,7 @@ export const gammaCollaborationExperiments: Experiment[] = [
       "Copy folder link",
     ],
     neutralizedVisuals: [
-      "The complete sidebar promotion and its complete feature explainer use the yellow growth palette. Navigation, the creator, folder creation, sharing, and invitations remain blue product context.",
+      "The complete sidebar promotion and its complete feature explainer use the yellow growth palette. Navigation, the creator, folder creation, sharing, and invitations remain neutral product context.",
       "Source photography, template art, and the small promotion demo become structural placeholders. Workspace identity, owner name, and private URLs are replaced with generic or explicit example data.",
     ],
     assumptions: [
@@ -59,7 +59,7 @@ export const gammaCollaborationExperiments: Experiment[] = [
     reviewNotes: [
       "Manual evidence-based admission: explicit new-feature promotion, team/private-use benefit, and a Create a folder action qualify. Required naming and sharing controls alone would not qualify.",
       "The optional TypeSafe curator was not called because permission to transfer source-derived account observations was not granted; no model endorsement is claimed.",
-      "The experiment and eight unchanged originals are approved for the password-protected Blueprint website. Originals remain excluded from Git and public assets.",
+      "The eight unchanged originals stay private: they are excluded from Git, public assets and the published library.",
       "Reviewed in the integrated browser at 1440 × 900 and 320 × 900 outer viewports. The narrow experiment frame was 272px wide; promotion popover and sharing dialog fit within it. Folder creation, local permission selection, pointer/keyboard closure and Share focus recovery were checked.",
       "Restart restored the promotion; the first Guide me lesson and invitation tabs were inspected. TypeScript and whitespace checks passed after correcting dialog translation and mobile popover placement. This is a focused review, not full accessibility conformance.",
       "Verification and source geometry are recorded in docs/experiments/gamma-shared-folders.md and docs/reviews/2026-10-13/local-growth-review.md.",

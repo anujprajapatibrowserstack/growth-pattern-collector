@@ -30,8 +30,9 @@ export function cn(...inputs: ClassValue[]) {
   return mergeClasses(clsx(inputs));
 }
 
+// DesignStack focus: a 2px brand ring with a 2px gap.
 const focus =
-  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const disabled =
   "disabled:cursor-not-allowed disabled:border-disabled-border disabled:bg-disabled disabled:text-disabled-foreground disabled:opacity-100 disabled:placeholder:text-disabled-foreground disabled:data-[placeholder]:text-disabled-foreground disabled:hover:border-disabled-border disabled:hover:bg-disabled disabled:active:border-disabled-border disabled:active:bg-disabled disabled:data-[state=checked]:border-disabled-border disabled:data-[state=checked]:bg-disabled disabled:data-[state=checked]:text-disabled-foreground disabled:data-[state=indeterminate]:border-disabled-border disabled:data-[state=indeterminate]:bg-disabled disabled:data-[state=indeterminate]:text-disabled-foreground disabled:data-[state=active]:border-disabled-border disabled:data-[state=active]:bg-disabled disabled:data-[state=active]:text-disabled-foreground";
 
@@ -59,20 +60,23 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type={asChild ? undefined : type}
         className={cn(
-          "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border font-medium text-sm transition-colors duration-[var(--motion-fast)] motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0",
+          "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border font-medium text-sm leading-5 transition-colors duration-[var(--motion-fast)] motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0",
           focus,
           disabled,
           {
+            // DesignStack primary
             default:
-              "border-primary bg-primary text-primary-foreground hover:border-primary-hover hover:bg-primary-hover active:border-primary-active active:bg-primary-active",
+              "border-primary bg-primary text-primary-foreground shadow-sm hover:border-primary-hover hover:bg-primary-hover active:border-primary-active active:bg-primary-active",
+            // DesignStack minimal (neutral fill)
             secondary:
-              "border-input bg-secondary text-secondary-foreground hover:bg-secondary-hover active:bg-secondary-active",
+              "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary-hover active:bg-secondary-active",
+            // DesignStack secondary (white with gray-300 edge)
             outline:
-              "border-input bg-transparent text-foreground hover:bg-secondary active:bg-secondary-active",
+              "border-input bg-card text-card-foreground shadow-sm hover:bg-surface-sunken active:bg-secondary",
             ghost:
               "border-transparent bg-transparent text-foreground hover:bg-secondary active:bg-secondary-active",
             destructive:
-              "border-destructive-text bg-destructive text-destructive-foreground hover:bg-destructive-hover active:bg-destructive-active",
+              "border-destructive bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive-hover active:bg-destructive-active",
           }[variant],
           {
             default: "h-control-default px-4",
@@ -98,15 +102,16 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-sm font-medium leading-5",
+        // DesignStack Badge: compact, borderless tint with medium text.
+        "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium leading-4",
         {
-          default: "border-border bg-secondary text-secondary-foreground",
-          outline: "border-input bg-transparent text-foreground",
-          success: "border-success bg-success-subtle text-success-text",
-          warning: "border-warning bg-warning-subtle text-warning-text",
+          default: "border-transparent bg-secondary text-secondary-foreground",
+          outline: "border-border bg-card text-card-foreground",
+          success: "border-transparent bg-success text-success-foreground",
+          warning: "border-transparent bg-warning text-warning-foreground",
           error:
-            "border-destructive bg-destructive-subtle text-destructive-text",
-          info: "border-info bg-info-subtle text-info-text",
+            "border-transparent bg-destructive-subtle text-destructive-text",
+          info: "border-transparent bg-info text-info-foreground",
         }[variant],
         className,
       )}
@@ -123,7 +128,7 @@ export const Input = React.forwardRef<
     ref={ref}
     type={type}
     className={cn(
-      "flex h-control-default w-full min-w-0 rounded-md border border-input bg-surface-sunken px-3 py-2 text-sm text-foreground placeholder:text-foreground-subtle file:mr-3 file:border-0 file:bg-transparent file:text-sm file:text-foreground aria-invalid:border-destructive-text",
+      "flex h-control-default w-full min-w-0 rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm placeholder:text-foreground-subtle file:mr-3 file:border-0 file:bg-transparent file:text-sm file:text-foreground aria-invalid:border-destructive-text",
       focus,
       disabled,
       className,
@@ -140,7 +145,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      "flex min-h-24 w-full rounded-md border border-input bg-surface-sunken px-3 py-2 text-sm text-foreground placeholder:text-foreground-subtle aria-invalid:border-destructive-text",
+      "flex min-h-24 w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-sm text-foreground placeholder:text-foreground-subtle aria-invalid:border-destructive-text",
       focus,
       disabled,
       className,
@@ -172,7 +177,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-md border border-border bg-card text-card-foreground",
+        "rounded-lg border border-border bg-card text-card-foreground shadow-sm",
         className,
       )}
       {...props}
@@ -193,10 +198,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn(
-        "text-base font-medium leading-tight tracking-tight",
-        className,
-      )}
+      className={cn("text-base font-semibold leading-tight", className)}
       {...props}
     />
   );
@@ -289,7 +291,7 @@ export const Checkbox = React.forwardRef<
   <CheckboxPrimitive.Root
     ref={ref}
     className={cn(
-      "peer group relative flex size-5 shrink-0 items-center justify-center rounded-sm border border-input bg-surface-sunken after:absolute after:-inset-1 aria-invalid:border-destructive-text data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
+      "peer group relative flex size-4 shrink-0 items-center justify-center rounded-sm border border-input bg-card after:absolute after:-inset-1 aria-invalid:border-destructive-text data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
       focus,
       disabled,
       className,
@@ -319,14 +321,14 @@ export const Switch = React.forwardRef<
   <SwitchPrimitive.Root
     ref={ref}
     className={cn(
-      "peer group inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-input bg-surface-sunken p-0.5 data-[state=checked]:border-primary data-[state=checked]:bg-primary",
+      "peer group inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-transparent bg-secondary-hover p-0.5 data-[state=checked]:border-primary data-[state=checked]:bg-primary",
       focus,
       disabled,
       className,
     )}
     {...props}
   >
-    <SwitchPrimitive.Thumb className="pointer-events-none block size-4 rounded-full bg-muted-foreground transition-transform duration-[var(--motion-fast)] data-[state=checked]:translate-x-5 data-[state=checked]:bg-primary-foreground data-[state=unchecked]:translate-x-0 group-disabled:bg-disabled-foreground group-disabled:data-[state=checked]:bg-disabled-foreground motion-reduce:transition-none" />
+    <SwitchPrimitive.Thumb className="pointer-events-none block size-5 rounded-full bg-card shadow transition-transform duration-[var(--motion-fast)] data-[state=checked]:translate-x-4 data-[state=checked]:bg-primary-foreground data-[state=unchecked]:translate-x-0 group-disabled:bg-disabled-foreground group-disabled:data-[state=checked]:bg-disabled-foreground motion-reduce:transition-none" />
   </SwitchPrimitive.Root>
 ));
 Switch.displayName = "Switch";
@@ -354,7 +356,7 @@ export const Slider = React.forwardRef<
         )}
         {...props}
       >
-        <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full border border-input bg-surface-sunken group-data-[disabled]/slider:border-disabled-border group-data-[disabled]/slider:bg-disabled">
+        <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full border border-transparent bg-secondary-hover group-data-[disabled]/slider:border-disabled-border group-data-[disabled]/slider:bg-disabled">
           <SliderPrimitive.Range className="absolute h-full bg-primary group-data-[disabled]/slider:bg-disabled-foreground" />
         </SliderPrimitive.Track>
         {values.map((_, index) => (
@@ -396,7 +398,7 @@ export const RadioGroupItem = React.forwardRef<
   <RadioGroupPrimitive.Item
     ref={ref}
     className={cn(
-      "relative size-5 shrink-0 rounded-full border border-input bg-surface-sunken text-primary after:absolute after:-inset-1 aria-invalid:border-destructive-text data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
+      "relative size-4 shrink-0 rounded-full border border-input bg-card text-primary after:absolute after:-inset-1 aria-invalid:border-destructive-text data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
       focus,
       disabled,
       className,
@@ -404,7 +406,7 @@ export const RadioGroupItem = React.forwardRef<
     {...props}
   >
     <RadioGroupPrimitive.Indicator className="flex items-center justify-center">
-      <span className="size-2.5 rounded-full bg-current" />
+      <span className="size-1.5 rounded-full bg-current" />
     </RadioGroupPrimitive.Indicator>
   </RadioGroupPrimitive.Item>
 ));
@@ -418,7 +420,7 @@ export const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex h-auto min-h-control-default items-center gap-1 rounded-md border border-border bg-surface-sunken p-1 text-muted-foreground",
+      "inline-flex h-auto items-center gap-6 border-b border-border text-muted-foreground",
       className,
     )}
     {...props}
@@ -432,7 +434,7 @@ export const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex h-control-compact items-center justify-center whitespace-nowrap rounded-sm border border-transparent px-3 text-sm font-medium hover:bg-secondary data-[state=active]:border-input data-[state=active]:bg-selected data-[state=active]:text-selected-foreground",
+      "-mb-px inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 border-transparent px-1 text-sm font-medium hover:border-border-strong hover:text-foreground data-[state=active]:border-primary data-[state=active]:text-link [&_svg]:size-4",
       focus,
       disabled,
       className,
@@ -516,7 +518,7 @@ export const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-1/2 top-1/2 z-[var(--layer-modal)] grid max-h-[85dvh] w-[calc(100%_-_2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 grid-cols-[minmax(0,1fr)] gap-5 overflow-y-auto rounded-md border border-border-strong bg-popover p-6 text-popover-foreground shadow-2xl",
+        "fixed left-1/2 top-1/2 z-[var(--layer-modal)] grid max-h-[85dvh] w-[calc(100%_-_2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 grid-cols-[minmax(0,1fr)] gap-5 overflow-y-auto rounded-lg border border-border bg-popover p-6 text-popover-foreground shadow-xl",
         className,
       )}
       {...props}
@@ -558,7 +560,7 @@ export const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("text-lg font-medium tracking-tight", className)}
+    className={cn("text-lg font-semibold", className)}
     {...props}
   />
 ));
@@ -586,7 +588,7 @@ export const DropdownMenuContent = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        "z-[var(--layer-dropdown)] min-w-44 max-w-[calc(100vw_-_1rem)] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto overscroll-contain rounded-md border border-border-strong bg-popover p-1 text-popover-foreground shadow-xl",
+        "z-[var(--layer-dropdown)] min-w-44 max-w-[calc(100vw_-_1rem)] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto overscroll-contain rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-lg",
         className,
       )}
       {...props}
@@ -667,7 +669,7 @@ export const PopoverContent = React.forwardRef<
       align={align}
       sideOffset={sideOffset}
       className={cn(
-        "z-[var(--layer-dropdown)] w-72 max-w-[calc(100vw_-_2rem)] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto overscroll-contain rounded-md border border-border-strong bg-popover p-4 text-popover-foreground shadow-xl",
+        "z-[var(--layer-dropdown)] w-72 max-w-[calc(100vw_-_2rem)] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto overscroll-contain rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-lg",
         focus,
         className,
       )}
@@ -715,7 +717,7 @@ export const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-control-default w-full items-center justify-between gap-2 rounded-md border border-input bg-surface-sunken px-3 py-2 text-sm text-foreground aria-invalid:border-destructive-text data-[placeholder]:text-foreground-subtle [&>span]:truncate",
+      "flex h-control-default w-full items-center justify-between gap-2 rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm aria-invalid:border-destructive-text data-[placeholder]:text-foreground-subtle [&>span]:truncate",
       focus,
       disabled,
       className,
@@ -746,7 +748,7 @@ export const SelectContent = React.forwardRef<
         position={position}
         sideOffset={sideOffset}
         className={cn(
-          "relative z-[var(--layer-dropdown)] max-h-[var(--radix-select-content-available-height)] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-border-strong bg-popover text-popover-foreground shadow-xl",
+          "relative z-[var(--layer-dropdown)] max-h-[var(--radix-select-content-available-height)] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-lg",
           className,
         )}
         {...props}

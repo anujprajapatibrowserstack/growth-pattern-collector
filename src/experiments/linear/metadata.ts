@@ -46,12 +46,12 @@ export const linearExperiments: Experiment[] = [
       "Back to Linear",
     ],
     neutralizedVisuals: [
-      "Source branding, near-black surfaces, purple status accents and icons become shared Blueprint tokens and simple line icons. Useful source copy, dense navigation, document placement and issue/property columns remain recognizable.",
-      "The complete welcome document panel, including its breadcrumb header, uses yellow. The entire signup choice panel and the persistent standalone Sign up button are yellow. Ordinary issue lists, controls and sample activity remain blue product context.",
+      "Source branding, near-black surfaces, purple status accents and icons become shared DesignStack tokens and simple line icons. Useful source copy, dense navigation, document placement and issue/property columns remain recognizable.",
+      "The complete welcome document panel, including its breadcrumb header, uses yellow. The entire signup choice panel and the persistent standalone Sign up button are yellow. Ordinary issue lists, controls and sample activity remain neutral product context.",
       "Long sample activity and secondary issue metadata are shortened without inventing people or events. Static, out-of-scope controls remain contextual text rather than implying a working unobserved flow.",
     ],
     assumptions: [
-      "Seven original captures are unchanged 1440 × 900 full viewports from 13 October 2026. They show the public demo and signup entry, not a signed-in free workspace. Originals remain private; published copies require the Blueprint website password.",
+      "Seven original captures are unchanged 1440 × 900 full viewports from 13 October 2026. They show the public demo and signup entry, not a signed-in free workspace. Originals remain private and stay out of the published library.",
       "The prototype begins at the pinned welcome document so the guidance is reviewable. The captured default demo entry was Agent and remains in the original-reference sequence for context.",
       "The status menu’s eight options are preserved and reversible locally. Only choosing Done was exercised in the source. Reversing the choice and regrouping the sample row in the local list are review provisions, not separately observed source transitions.",
       "Selecting a signup method shows an explicit local boundary. Back to Linear returns to the prior demo view in this prototype; the source Back to Linear destination was not inspected. No credentials are requested or stored.",

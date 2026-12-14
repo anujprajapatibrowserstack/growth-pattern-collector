@@ -9,12 +9,12 @@ const captures = [
   [
     "11-invite-email-1440",
     "Invite teammates — email",
-    "Email invitation form, preserved as blue product context. No invitation was sent.",
+    "Email invitation form, preserved as neutral product context. No invitation was sent.",
   ],
   [
     "12-invite-link-1440",
     "Invite teammates — link",
-    "Link-based invitation option. The private link is preserved only in the protected original and never used by the prototype.",
+    "Link-based invitation option. The private link is preserved only in the private original and never used by the prototype.",
   ],
   [
     "04-folder-promotion",

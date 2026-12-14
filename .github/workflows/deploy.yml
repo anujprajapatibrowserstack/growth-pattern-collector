@@ -1,5 +1,8 @@
-name: Redirect to password-protected Blueprint
+name: Deploy growth patterns
 
+# Manual only: publishing needs an explicit request for the current revision.
+# The static build contains the public references in public/references/ only;
+# private captures live in the gitignored local-references/ folder.
 on:
   workflow_dispatch:
 
@@ -22,14 +25,17 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "22"
+          cache: npm
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
-      - name: Build redirect only
-        run: node scripts/build-pages-redirect.mjs
-      - name: Upload redirect
+      - name: Install dependencies
+        run: npm ci
+      - name: Build (tokens, contrast, types, bundle)
+        run: npm run build
+      - name: Upload site
         uses: actions/upload-pages-artifact@v5
         with:
-          path: pages-redirect
+          path: dist
 
   deploy:
     needs: build

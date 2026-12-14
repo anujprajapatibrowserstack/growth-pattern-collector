@@ -1,43 +1,59 @@
+/* Pattern detail page on the DesignStack shell: white page heading, gray-50
+ * body, wireframe and notes in white shadow-sm cards. */
 .experiment-workspace {
-  width: min(100%, 1440px);
-  margin-inline: auto;
-  padding: 24px 32px 64px;
+  min-width: 0;
 }
-.experiment-back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  margin-bottom: 16px;
-  font-size: 14px;
-  color: var(--muted-foreground);
+.experiment-workspace-body {
+  display: grid;
+  gap: 16px;
+  padding: 20px 24px 48px;
 }
-.experiment-back-link:hover {
-  color: var(--foreground);
+.experiment-frame-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--corner-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
 }
-.experiment-workspace-heading {
-  margin-bottom: 28px;
+.experiment-frame-card .growth-education-bar {
+  margin: 0;
+  padding: 8px 12px 8px 16px;
+  border-bottom: 1px solid var(--border);
 }
-.experiment-workspace-heading h1 {
-  font-size: clamp(24px, 2.5vw, 32px);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+.experiment-detail-card {
+  border: 1px solid var(--border);
+  border-radius: var(--corner-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
 }
-.experiment-workspace-heading > p {
-  margin-top: 12px;
-  max-width: 720px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--muted-foreground);
-}
-.experiment-view-toolbar {
+.experiment-detail-card > summary {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 16px;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+  border-radius: var(--corner-lg);
+}
+.experiment-detail-card > summary::-webkit-details-marker {
+  display: none;
+}
+.experiment-detail-card > summary svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted-foreground);
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+.experiment-detail-card[open] > summary svg {
+  transform: rotate(180deg);
+}
+.experiment-detail-card[open] > summary {
+  border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 16px;
+  border-radius: var(--corner-lg) var(--corner-lg) 0 0;
 }
 .experiment-view-panel {
   margin: 0;
@@ -49,19 +65,19 @@
 .experiment-wireframe {
   display: block;
   width: 100%;
-  height: clamp(480px, calc(100dvh - 300px), 800px);
-  border: 1px solid var(--input);
-  border-radius: var(--radius-lg);
+  height: clamp(480px, calc(100dvh - 260px), 820px);
+  border: 0;
   background: var(--background);
 }
 .experiment-reference-stage {
   display: grid;
   place-items: center;
-  height: clamp(480px, calc(100dvh - 300px), 800px);
+  height: clamp(480px, calc(100dvh - 260px), 820px);
   overflow: hidden;
-  border: 1px solid var(--input);
-  border-radius: var(--radius-lg);
-  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--corner-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
 }
 .experiment-reference-stage > video,
 .experiment-reference-stage > img {
@@ -85,9 +101,13 @@
   gap: 6px;
   min-height: 40px;
   font-size: 13px;
+  font-weight: 500;
+  color: var(--link);
+}
+.experiment-file-link:hover {
+  color: var(--link-hover);
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: var(--input);
 }
 .experiment-reference-error {
   padding: 24px;
@@ -102,8 +122,9 @@
   min-height: 400px;
   padding: 24px;
   text-align: center;
-  border: 1px dashed var(--input);
-  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--corner-lg);
+  background: var(--card);
 }
 .experiment-reference-picker {
   display: flex;
@@ -134,23 +155,8 @@
   text-align: center;
 }
 @media (max-width: 640px) {
-  .experiment-workspace {
+  .experiment-workspace-body {
     padding: 16px 16px 40px;
-  }
-  .experiment-back-link {
-    margin-bottom: 12px;
-  }
-  .experiment-workspace-heading {
-    margin-bottom: 24px;
-  }
-  .experiment-workspace-heading > p {
-    font-size: 14px;
-  }
-  .experiment-view-toolbar {
-    gap: 8px;
-  }
-  .experiment-fullscreen {
-    margin-left: auto;
   }
   .experiment-wireframe {
     height: max(480px, 76dvh);

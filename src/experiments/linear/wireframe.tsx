@@ -157,7 +157,7 @@ export function LinearWireframe() {
     <Button
       variant="secondary"
       className={cn(
-        "growth-scope linear-signup-button focus-visible:outline-ring-inverse",
+        "growth-scope linear-signup-button focus-visible:outline-ring",
         mobile && "is-mobile",
       )}
       onClick={openSignup}

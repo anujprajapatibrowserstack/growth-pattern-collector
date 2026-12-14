@@ -146,7 +146,7 @@ export const experiments: Experiment[] = [
       "Save for later",
     ],
     neutralizedVisuals: [
-      "Source branding, typography, colors, and artwork use neutral blueprint tokens and structural previews.",
+      "Source branding, typography, colors, and artwork use neutral DesignStack tokens and structural previews.",
       "The source eyebrow and mascot are omitted. At the user’s request, document context and visible intent notes are removed, leaving a plain background with simple experiment navigation, title, and modal opener.",
     ],
     assumptions: [
@@ -201,7 +201,7 @@ export const experiments: Experiment[] = [
       "Click to open your queue of top-selling, new, and recommended titles",
     ],
     neutralizedVisuals: [
-      "Source branding, imagery, colors, and decorative styling use shared blueprint foundations instead.",
+      "Source branding, imagery, colors, and decorative styling use shared DesignStack foundations instead.",
       "Supporting page content is plain scaffolding for placement and hierarchy.",
     ],
     assumptions: [

@@ -461,7 +461,7 @@ export function DiscoveryQueue() {
                     </DialogClose>
                     <Button
                       variant="secondary"
-                      className="min-w-28 focus-visible:outline-ring-inverse"
+                      className="min-w-28 focus-visible:outline-ring"
                       onClick={() => {
                         setRound(round + 1);
                         move(0);

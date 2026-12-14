@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowLeft,
   ArrowUpRight,
+  ChevronDown,
+  Image,
   Maximize2,
+  PanelsTopLeft,
   RotateCcw,
   Route,
   X,
@@ -26,6 +28,9 @@ import {
 } from "../components/kit";
 import type { Experiment } from "./registry";
 import { DesignIntent } from "../components/design-intent";
+import { Breadcrumb, PageHeading } from "../components/bstack-shell";
+import { growthCategoryById } from "../growth/taxonomy";
+import { formatAdded, goalIcons } from "./directory";
 import { ReferenceViewer } from "../components/reference-viewer";
 import {
   experimentReferences,
@@ -42,10 +47,16 @@ function currentMode(): ViewMode {
     : "wireframe";
 }
 
+const typeLabels = {
+  Screen: "Single screen",
+  Flow: "Multi-step flow",
+  Experience: "Interactive experience",
+} as const;
+
 function directoryHref() {
   const current = new URLSearchParams(location.search);
   const params = new URLSearchParams({ view: "experiments" });
-  for (const key of ["q", "goal", "type", "source", "sort", "search"]) {
+  for (const key of ["q", "goal", "type", "source", "sort"]) {
     const value = current.get(key);
     if (value) params.set(key, value);
   }
@@ -59,7 +70,7 @@ function wireframeHref(id: string) {
     embed: "1",
   });
   const current = new URLSearchParams(location.search);
-  for (const key of ["q", "source", "goal", "type", "sort", "search"]) {
+  for (const key of ["q", "source", "goal", "type", "sort"]) {
     const value = current.get(key);
     if (value) params.set(key, value);
   }
@@ -227,174 +238,225 @@ export function ExperimentWorkspace({
     history.replaceState(history.state, "", url);
   }
 
+  const GoalIcon = goalIcons[experiment.growth.primary];
   return (
-    <main id="main-content" className="experiment-workspace">
-      <a href={directoryHref()} className="experiment-back-link">
-        <ArrowLeft size={16} aria-hidden="true" /> Back to experiments
-      </a>
-      <header className="experiment-workspace-heading">
-        <h1>{experiment.title}</h1>
-        <p>{experiment.summary}</p>
-      </header>
-
-      <Tabs value={mode} onValueChange={changeMode} activationMode="manual">
-        <div className="experiment-view-toolbar">
-          <TabsList aria-label="Experiment view">
-            <TabsTrigger value="wireframe">Wireframe</TabsTrigger>
-            <TabsTrigger value="reference">Original reference</TabsTrigger>
-          </TabsList>
-          {mode === "wireframe" && (
-            <div className="flex flex-wrap items-center gap-1">
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  setGuideActive(false);
-                  setGrowthCount(0);
-                  setRestart((value) => value + 1);
-                }}
-              >
-                <RotateCcw aria-hidden="true" /> Restart
-              </Button>
-              <Button asChild variant="ghost" className="experiment-fullscreen">
-                <a href={frameHref} target="_blank" rel="noreferrer">
-                  <Maximize2 aria-hidden="true" /> Full screen
-                  <span className="sr-only">
-                    {" "}
-                    wireframe (opens in a new tab)
-                  </span>
-                </a>
-              </Button>
+    <Tabs
+      value={mode}
+      onValueChange={changeMode}
+      activationMode="manual"
+      asChild
+    >
+      <main id="main-content" className="experiment-workspace">
+        <PageHeading
+          breadcrumb={
+            <Breadcrumb
+              items={[
+                { label: "Growth patterns", href: directoryHref() },
+                {
+                  label: experiment.sourceName,
+                  href: `?${new URLSearchParams({ view: "experiments", source: experiment.sourceName })}`,
+                },
+                { label: experiment.title },
+              ]}
+            />
+          }
+          title={experiment.title}
+          description={experiment.summary}
+          meta={
+            <>
+              <span className="growth-scope inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-xs font-medium leading-4 text-secondary-foreground">
+                <GoalIcon className="size-3.5" aria-hidden="true" />
+                {growthCategoryById[experiment.growth.primary].name}
+              </span>
+              <span>{experiment.sourceName}</span>
+              <span>{typeLabels[experiment.type]}</span>
+              <span>
+                Added{" "}
+                <time dateTime={experiment.addedAt}>
+                  {formatAdded(experiment.addedAt)}
+                </time>
+              </span>
+            </>
+          }
+          tabs={
+            <TabsList aria-label="Pattern view" className="flex border-b-0">
+              <TabsTrigger value="wireframe">
+                <PanelsTopLeft aria-hidden="true" /> Wireframe
+              </TabsTrigger>
+              <TabsTrigger value="reference">
+                <Image aria-hidden="true" /> Original reference
+              </TabsTrigger>
+            </TabsList>
+          }
+        />
+        <div className="experiment-workspace-body">
+          <TabsContent
+            value="wireframe"
+            forceMount
+            hidden={mode !== "wireframe"}
+            inert={mode !== "wireframe"}
+            className="experiment-view-panel"
+          >
+            <div className="experiment-frame-card">
+              <div className="growth-education-bar">
+                <GrowthLegend />
+                <div className="flex flex-wrap items-center gap-2">
+                  {guideActive && (
+                    <span className="growth-guide-status" role="status">
+                      Guide is on
+                    </span>
+                  )}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setGuideActive(false);
+                      setGrowthCount(0);
+                      setRestart((value) => value + 1);
+                    }}
+                  >
+                    <RotateCcw aria-hidden="true" /> Restart
+                  </Button>
+                  <Button
+                    asChild
+                    variant="ghost"
+                    size="sm"
+                    className="experiment-fullscreen"
+                  >
+                    <a href={frameHref} target="_blank" rel="noreferrer">
+                      <Maximize2 aria-hidden="true" /> Full screen
+                      <span className="sr-only">
+                        {" "}
+                        wireframe (opens in a new tab)
+                      </span>
+                    </a>
+                  </Button>
+                  <Button
+                    ref={guideButtonRef}
+                    onPointerDown={(event) => event.preventDefault()}
+                    size="sm"
+                    disabled={!growthCount && !guideActive}
+                    onClick={() =>
+                      sendGrowthGuide(
+                        frameRef.current,
+                        guideActive ? "stop" : "start",
+                      )
+                    }
+                  >
+                    {guideActive ? (
+                      <X aria-hidden="true" />
+                    ) : (
+                      <Route aria-hidden="true" />
+                    )}
+                    {guideActive ? "End guide" : "Guide me"}
+                  </Button>
+                </div>
+              </div>
+              {wireframeVisited && (
+                <iframe
+                  ref={frameRef}
+                  key={restart}
+                  className="experiment-wireframe"
+                  src={frameHref}
+                  title={`${experiment.title} — interactive wireframe`}
+                  onLoad={() => sendGrowthGuide(frameRef.current, "status")}
+                />
+              )}
             </div>
+          </TabsContent>
+          <TabsContent value="reference" className="experiment-view-panel">
+            {references.length > 1 && (
+              <div className="experiment-reference-picker">
+                <label htmlFor="reference-asset">Reference</label>
+                <Select
+                  value={selectedAsset?.id}
+                  onValueChange={changeReference}
+                >
+                  <SelectTrigger
+                    id="reference-asset"
+                    className="w-full sm:max-w-96"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {references.map((asset) => (
+                      <SelectItem key={asset.id} value={asset.id}>
+                        {asset.title}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
+            {selectedAsset ? (
+              selectedAsset.private ? (
+                <ReferenceViewer key={selectedAsset.id} asset={selectedAsset} />
+              ) : (
+                <OriginalReference
+                  key={selectedAsset.id}
+                  asset={selectedAsset}
+                />
+              )
+            ) : (
+              <div className="experiment-reference-empty">
+                <h2 className="text-lg font-semibold">
+                  Reference not available
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  This experiment has no original file attached yet.
+                </p>
+              </div>
+            )}
+          </TabsContent>
+          <details className="experiment-detail-card group/detail" open>
+            <summary>
+              Design intent
+              <ChevronDown aria-hidden="true" />
+            </summary>
+            <DesignIntent
+              intent={experiment.growth}
+              name={experiment.title}
+              className="max-w-4xl px-5 pb-5"
+            />
+          </details>
+          {(experiment.observations.length > 0 ||
+            experiment.assumptions.length > 0) && (
+            <details className="experiment-detail-card group/detail">
+              <summary>
+                About this wireframe
+                <ChevronDown aria-hidden="true" />
+              </summary>
+              <dl className="max-w-4xl space-y-4 px-5 pb-5 text-sm leading-6">
+                {[
+                  [
+                    "What the original shows",
+                    experiment.observations.join(" "),
+                  ],
+                  ["Wireframe limits", experiment.assumptions.join(" ")],
+                ]
+                  .filter(([, value]) => value)
+                  .map(([label, value]) => (
+                    <div key={label}>
+                      <dt className="font-medium">{label}</dt>
+                      <dd className="mt-1 text-muted-foreground">{value}</dd>
+                    </div>
+                  ))}
+              </dl>
+              {import.meta.env.DEV && experiment.id.startsWith("el-") && (
+                <a
+                  className="mx-5 mb-5 inline-flex min-h-10 items-center text-sm text-link underline underline-offset-4"
+                  href={referenceAssetUrl(
+                    "__private-references/elevenlabs/elevenlabs-growth-patterns-evidence.zip",
+                  )}
+                  download
+                >
+                  Download original research and all 38 references
+                </a>
+              )}
+            </details>
           )}
         </div>
-
-        <TabsContent
-          value="wireframe"
-          forceMount
-          hidden={mode !== "wireframe"}
-          inert={mode !== "wireframe"}
-          className="experiment-view-panel"
-        >
-          <div className="growth-education-bar">
-            <GrowthLegend />
-            <div className="flex flex-wrap items-center gap-3">
-              {guideActive && (
-                <span className="growth-guide-status" role="status">
-                  Guide is on
-                </span>
-              )}
-              <Button
-                ref={guideButtonRef}
-                onPointerDown={(event) => event.preventDefault()}
-                variant="outline"
-                size="sm"
-                disabled={!growthCount && !guideActive}
-                onClick={() =>
-                  sendGrowthGuide(
-                    frameRef.current,
-                    guideActive ? "stop" : "start",
-                  )
-                }
-              >
-                {guideActive ? (
-                  <X aria-hidden="true" />
-                ) : (
-                  <Route aria-hidden="true" />
-                )}
-                {guideActive ? "End guide" : "Guide me"}
-              </Button>
-            </div>
-          </div>
-          {wireframeVisited && (
-            <iframe
-              ref={frameRef}
-              key={restart}
-              className="experiment-wireframe"
-              src={frameHref}
-              title={`${experiment.title} — interactive wireframe`}
-              onLoad={() => sendGrowthGuide(frameRef.current, "status")}
-            />
-          )}
-        </TabsContent>
-        <TabsContent value="reference" className="experiment-view-panel">
-          {references.length > 1 && (
-            <div className="experiment-reference-picker">
-              <label htmlFor="reference-asset">Reference</label>
-              <Select value={selectedAsset?.id} onValueChange={changeReference}>
-                <SelectTrigger
-                  id="reference-asset"
-                  className="w-full sm:max-w-96"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {references.map((asset) => (
-                    <SelectItem key={asset.id} value={asset.id}>
-                      {asset.title}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          )}
-          {selectedAsset ? (
-            selectedAsset.private ? (
-              <ReferenceViewer key={selectedAsset.id} asset={selectedAsset} />
-            ) : (
-              <OriginalReference key={selectedAsset.id} asset={selectedAsset} />
-            )
-          ) : (
-            <div className="experiment-reference-empty">
-              <h2 className="text-lg font-semibold">Reference not available</h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                This experiment has no original file attached yet.
-              </p>
-            </div>
-          )}
-        </TabsContent>
-      </Tabs>
-      <details className="mt-6 rounded-md border border-border bg-card px-5 sm:px-6">
-        <summary className="min-h-14 py-4 text-sm font-medium">
-          Design intent
-        </summary>
-        <DesignIntent
-          intent={experiment.growth}
-          name={experiment.title}
-          className="max-w-4xl pb-6"
-        />
-      </details>
-      {(experiment.observations.length > 0 ||
-        experiment.assumptions.length > 0) && (
-        <details className="mt-4 rounded-md border border-border bg-card px-5 sm:px-6">
-          <summary className="min-h-14 py-4 text-sm font-medium">
-            About this wireframe
-          </summary>
-          <dl className="max-w-4xl space-y-5 pb-6 text-sm leading-6">
-            {[
-              ["What the original shows", experiment.observations.join(" ")],
-              ["Wireframe limits", experiment.assumptions.join(" ")],
-            ]
-              .filter(([, value]) => value)
-              .map(([label, value]) => (
-                <div key={label}>
-                  <dt className="font-medium">{label}</dt>
-                  <dd className="mt-1 text-muted-foreground">{value}</dd>
-                </div>
-              ))}
-          </dl>
-          {import.meta.env.DEV && experiment.id.startsWith("el-") && (
-            <a
-              className="mb-5 inline-flex min-h-10 items-center text-sm underline underline-offset-4"
-              href={referenceAssetUrl(
-                "__private-references/elevenlabs/elevenlabs-growth-patterns-evidence.zip",
-              )}
-              download
-            >
-              Download original research and all 38 references
-            </a>
-          )}
-        </details>
-      )}
-    </main>
+      </main>
+    </Tabs>
   );
 }

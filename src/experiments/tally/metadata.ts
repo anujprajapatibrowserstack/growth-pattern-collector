@@ -7,8 +7,8 @@ const common = {
   status: "Ready for review" as const,
   sourceAccess: "Inspected" as const,
   neutralizedVisuals: [
-    "Tally branding, illustrations and decorative color become shared blueprint surfaces. The account name, avatar and personal referral link become neutral placeholders.",
-    "The sidebar, main content, overlay and drawer retain their observed relationships. Each complete offer container is yellow across its connected states; the surrounding product environment remains blue.",
+    "Tally branding, illustrations and decorative color become shared DesignStack surfaces. The account name, avatar and personal referral link become neutral placeholders.",
+    "The sidebar, main content, overlay and drawer retain their observed relationships. Each complete offer container is yellow across its connected states; the surrounding product environment remains neutral.",
   ],
 };
 const localLimits = [
@@ -63,7 +63,7 @@ export const tallyExperiments: Experiment[] = [
     reviewNotes: [
       ...localReview,
       "Jev report 6f35ae07-1074-40a1-a651-ed7d64a9daa0 returned needs_review: the referral goal and offer were established, while the invite-link and sharing controls had an unclear role. This remains model uncertainty, not model approval.",
-      "Manual source-based admission: the two-sided discount/reward and directly connected invite action establish the referral mechanism. At Anuj’s request, the whole referral modal is yellow across Invite, How it works and Rewards, including its header, tabs and footer. The empty dashboard remains blue.",
+      "Manual source-based admission: the two-sided discount/reward and directly connected invite action establish the referral mechanism. At Anuj’s request, the whole referral modal is yellow across Invite, How it works and Rewards, including its header, tabs and footer. The empty dashboard remains neutral.",
       "Checked Invite/Rewards, How it works and Back, the copy boundary, Close and reopening. Rewards selection survives Original reference switching; outer Restart restores Invite. Guide text and Escape behavior were inspected; no real referral was sent.",
       "Before the whole-container color revision, npm run build passed: 1,742 modules, 56 semantic roles and 308 token contrast pairs.",
       "Evidence and implementation decisions are recorded in docs/experiments/tally-referral-reward.md.",
@@ -221,13 +221,13 @@ export const tallyExperiments: Experiment[] = [
     ],
     assumptions: [
       ...localLimits,
-      "The complete custom-domain proposition is yellow, and its shared plan overlay is yellow as a whole. The page header and sidebar remain blue product context.",
+      "The complete custom-domain proposition is yellow, and its shared plan overlay is yellow as a whole. The page header and sidebar remain neutral product context.",
       "The plan overlay reuses the independently indexed comparison; checkout and the custom-domain help destination remain uninspected boundaries.",
     ],
     reviewNotes: [
       ...localReview,
       "Jev report f9819d33-b18a-47c9-9de1-30132aaceaf1 returned include with monetization, a premium-capability gate and Add domain as the observed action. This advisory assessment does not verify source fidelity, usability or performance.",
-      "Manual source-based admission agrees with the visible Pro marker, branded-link benefit and observed route into paid plans. The focal proposition and direct action are yellow, while the account environment stays blue.",
+      "Manual source-based admission agrees with the visible Pro marker, branded-link benefit and observed route into paid plans. The focal proposition and direct action are yellow, while the account environment stays neutral.",
       "Checked Add domain into the paid-plan overlay and Back to Domains. Desktop and true 320px entry layouts and visible guide text were inspected. No domain connection or purchase occurred.",
       "Before the whole-container color revision, npm run build passed: 1,742 modules, 56 semantic roles and 308 token contrast pairs.",
       "Evidence and implementation decisions are recorded in docs/experiments/tally-custom-domain-gate.md.",
@@ -280,7 +280,7 @@ export const tallyExperiments: Experiment[] = [
     ],
     assumptions: [
       ...localLimits,
-      "The entire shared community card is yellow, including both invitations. This experiment’s guide still focuses specifically on office hours; the drawer and release notes remain blue.",
+      "The entire shared community card is yellow, including both invitations. This experiment’s guide still focuses specifically on office hours; the drawer and release notes remain neutral.",
       "The visible invitation supports an engagement interpretation. Attendance, registration, support outcomes and any effect on product use are unknown.",
       "The external action stops at a local preview boundary; the source's historical changelog is represented by the visible announcement context.",
     ],
@@ -340,7 +340,7 @@ export const tallyExperiments: Experiment[] = [
     ],
     assumptions: [
       ...localLimits,
-      "The entire shared community card is yellow, including office hours. This independently indexed study’s guide focuses on the review request; the drawer and release notes remain blue.",
+      "The entire shared community card is yellow, including office hours. This independently indexed study’s guide focuses on the review request; the drawer and release notes remain neutral.",
       "The review action uses a local preview boundary. No external survey, review submission, reward for reviews or resulting acquisition outcome is fabricated.",
       "The two drawer experiments study independent actions and goals in one observed card; they are not presented as successive flow states.",
     ],

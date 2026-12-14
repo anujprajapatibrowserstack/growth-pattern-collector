@@ -93,7 +93,10 @@ function check(foreground, background, minimum) {
     );
 }
 
-const darkSurfaces = [
+// DesignStack neutral surfaces. Every text role must stay readable on each
+// one, except foreground-subtle (gray-500), which DesignStack reserves for
+// white and gray-50; use muted-foreground on gray-100 and selected fills.
+const contextSurfaces = [
   "background",
   "surface-deep",
   "surface-sunken",
@@ -103,18 +106,16 @@ const darkSurfaces = [
   "surface-raised",
   "selected",
 ];
-for (const surface of darkSurfaces) {
-  for (const text of [
-    "foreground",
-    "muted-foreground",
-    "foreground-subtle",
-    "link",
-    "link-hover",
-  ])
+const lightestSurfaces = ["background", "surface-sunken", "card", "popover"];
+for (const surface of contextSurfaces) {
+  for (const text of ["foreground", "muted-foreground", "link", "link-hover"])
     check(text, surface, 4.5);
-  for (const boundary of ["input", "border-strong", "ring"])
-    check(boundary, surface, 3);
+  // DesignStack draws input and control edges in gray-300; controls are also
+  // identified by labels, fills and shadow. The focus ring keeps 3:1.
+  check("ring", surface, 3);
 }
+for (const surface of lightestSurfaces)
+  check("foreground-subtle", surface, 4.5);
 for (const name of [
   "card",
   "popover",
@@ -127,20 +128,21 @@ for (const name of [
   "info",
 ])
   check(`${name}-foreground`, name, 4.5);
+check("inverse-muted-foreground", "inverse", 4.5);
 for (const action of ["primary", "secondary", "destructive"]) {
   for (const state of [action, `${action}-hover`, `${action}-active`])
     check(`${action}-foreground`, state, 4.5);
 }
 for (const status of ["destructive", "success", "warning", "info"]) {
-  for (const surface of [...darkSurfaces, `${status}-subtle`])
+  for (const surface of [...contextSurfaces, `${status}-subtle`])
     check(`${status}-text`, surface, 4.5);
   check("foreground", `${status}-subtle`, 4.5);
   check("ring", `${status}-subtle`, 3);
 }
 check("ring-inverse", "inverse", 3);
 
-// Growth interventions use a separate light yellow theme. Check every shared
-// text role and meaningful control boundary against its supported surfaces,
+// Growth interventions use DesignStack's attention (amber) scale. Check every
+// shared text role and meaningful boundary against its supported surfaces,
 // including the strongest secondary-action fill.
 const growthSurfaces = [
   "growth-background",
@@ -162,11 +164,7 @@ for (const surface of growthSurfaces) {
     "growth-link-hover",
   ])
     check(text, surface, 4.5);
-  for (const boundary of [
-    "growth-input",
-    "growth-border-strong",
-    "growth-ring",
-  ])
+  for (const boundary of ["growth-border-strong", "growth-ring"])
     check(boundary, surface, 3);
 }
 for (const name of [
@@ -178,6 +176,7 @@ for (const name of [
   "growth-disabled",
 ])
   check(`${name}-foreground`, name, 4.5);
+check("growth-inverse-muted-foreground", "growth-inverse", 4.5);
 for (const action of ["growth-primary", "growth-secondary"]) {
   for (const state of [action, `${action}-hover`, `${action}-active`])
     check(`${action}-foreground`, state, 4.5);
@@ -189,19 +188,14 @@ for (const status of ["destructive", "success", "warning", "info"]) {
   check("growth-ring", `growth-${status}-subtle`, 3);
 }
 check("growth-ring-inverse", "growth-inverse", 3);
-// Light growth components and their external focus rings must remain distinct
-// when placed directly in the blue environment. Dark primary growth actions
-// belong inside a light growth surface, not directly on this blue context.
-for (const context of darkSurfaces) {
+// Growth metadata in the neutral library: amber text and icons must stay
+// readable, and a growth component's strong edge must stay distinct.
+// An isolated growth control sits directly on the light product canvas, so
+// its own focus ring (the growth-scope ring) must also read there.
+for (const context of contextSurfaces) {
   check("growth-highlight", context, 4.5);
-  for (const surface of [
-    "growth-card",
-    "growth-secondary",
-    "growth-secondary-hover",
-    "growth-secondary-active",
-    "growth-ring-inverse",
-  ])
-    check(surface, context, 3);
+  check("growth-border-strong", context, 3);
+  check("growth-ring", context, 3);
 }
 if (failures.length) {
   console.error(

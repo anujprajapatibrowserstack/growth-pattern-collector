@@ -12,7 +12,7 @@ Keep surrounding functional UI as product context, even when it supports the sam
 
 ## Data and display contract
 
-Keep design intent in the experiment's typed registry metadata as `growth: GrowthIntent` so the index and detail views share one record. `src/growth/taxonomy.ts` owns the schema and definitions, and `src/components/design-intent.tsx` renders the shared record. Use plain language and shared blueprint tokens; do not imply nutritional quantities, scores, or measured impact.
+Keep design intent in the experiment's typed registry metadata as `growth: GrowthIntent` so the index and detail views share one record. `src/growth/taxonomy.ts` owns the schema and definitions, and `src/components/design-intent.tsx` renders the shared record. Use plain language and shared DesignStack tokens; do not imply nutritional quantities, scores, or measured impact.
 
 The index presents the goal beside the source and added-date pills without a large table competing with the preview. A **Design intent** disclosure contains the full record, including reasoning and measurement limits. Display labels may be clearer than internal property names; the taxonomy's meaning remains unchanged.
 

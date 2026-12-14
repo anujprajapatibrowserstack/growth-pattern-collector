@@ -21,15 +21,12 @@ type ViewableReference = ReferenceAsset & {
   height?: number;
 };
 
+/** Private account captures are served only by the local dev server; the
+ * published library carries the public originals. */
 export function referenceIsAvailable(asset: ViewableReference) {
-  return (
-    !asset.private ||
-    import.meta.env.DEV ||
-    import.meta.env.VITE_PRIVATE_REFERENCES_ENABLED === "true"
-  );
+  return !asset.private || import.meta.env.DEV;
 }
 
-/** Private originals are available locally or behind the whole-site server password gate. */
 export function ReferencePreview({
   asset,
   className,
@@ -50,7 +47,7 @@ export function ReferencePreview({
         <span className="text-sm">
           {failed
             ? "Reference unavailable"
-            : "Reference available in the local library"}
+            : "Private capture, kept out of the published library"}
         </span>
       </div>
     );
@@ -84,10 +81,10 @@ function ReferenceMedia({
     return (
       <div className="flex min-h-56 flex-col items-center justify-center gap-3 px-6 py-12 text-center">
         <ImageOff className="size-7 text-muted-foreground" aria-hidden="true" />
-        <p className="font-medium">Reference available in the local library</p>
+        <p className="font-medium">Private capture</p>
         <p className="max-w-md text-sm leading-6 text-muted-foreground">
-          This account capture is kept out of the published site. The wireframe
-          and study notes remain available here.
+          This original comes from a signed-in account, so it stays out of the
+          published library. The wireframe and study notes are available here.
         </p>
       </div>
     );
@@ -183,13 +180,13 @@ export function ReferenceImageDialog({
 
 export function ReferenceViewer({ asset }: { asset: ViewableReference }) {
   return (
-    <figure className="min-w-0 overflow-hidden rounded-lg border border-border bg-surface-raised">
-      <div className="flex min-h-48 items-center justify-center bg-surface-deep p-2 sm:p-4">
+    <figure className="min-w-0 overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+      <div className="flex min-h-48 items-center justify-center bg-surface-sunken p-2 sm:p-4">
         <ReferenceMedia asset={asset} />
       </div>
       <figcaption className="flex flex-wrap items-start justify-between gap-4 border-t border-border p-4 sm:p-5">
         <div className="min-w-0 flex-1 basis-64">
-          <h3 className="font-medium">{asset.title}</h3>
+          <h3 className="text-sm font-semibold">{asset.title}</h3>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">
             {asset.description}
           </p>

@@ -1,5 +1,5 @@
-import { SiteHeader } from "../components/site-header";
 import { lazy, Suspense, useEffect } from "react";
+import { SkipLink, TopNav, PRODUCT_NAME } from "../components/bstack-shell";
 import { Button } from "../components/kit";
 import { GrowthEducation } from "../components/growth-education";
 import { ExperimentDirectory } from "./directory";
@@ -9,11 +9,6 @@ import { GitHubEventBanner } from "./github-event-banner";
 import { experiments } from "./registry";
 import { ExperimentWorkspace } from "./experiment-workspace";
 import { collectionById } from "../collections/registry";
-const CollectionBrowser = lazy(() =>
-  import("../collections/collection-browser").then((module) => ({
-    default: module.CollectionBrowser,
-  })),
-);
 const ElevenLabsWireframe = lazy(() =>
   import("./elevenlabs/wireframe").then((module) => ({
     default: module.ElevenLabsWireframe,
@@ -75,24 +70,16 @@ function LegacyElevenLabsLink() {
 const SteamWorkbench = import.meta.env.DEV
   ? lazy(() => import("./steam-workbench"))
   : null;
-const CuratorPage = import.meta.env.DEV
-  ? lazy(() => import("../curator/curator-page"))
-  : null;
 
 export function ExperimentsApp() {
   const params = new URLSearchParams(location.search);
-  const curator = Boolean(CuratorPage && params.get("tool") === "curator");
   const id = params.get("experiment");
   const collectionId = params.get("collection");
-  const collection = collectionId ? collectionById[collectionId] : undefined;
-  const pattern = collection?.patterns.find(
-    (entry) => entry.id === params.get("pattern"),
-  );
   const embedded = params.get("embed") === "1";
   const experiment = experiments.find((entry) => entry.id === id);
   useEffect(() => {
-    document.title = `${curator ? "Review a reference" : (pattern?.title ?? collection?.title ?? experiment?.title ?? "Experiments")} — Blueprint`;
-  }, [experiment, collection, pattern, curator]);
+    document.title = `${experiment ? `${experiment.title} · ${experiment.sourceName}` : PRODUCT_NAME} — BrowserStack`;
+  }, [experiment]);
   const archivedElevenLabsEntry =
     id &&
     !experiment &&
@@ -189,69 +176,25 @@ export function ExperimentsApp() {
     );
   }
   return (
-    <div className="min-h-screen">
-      <a
-        href="#main-content"
-        className="fixed left-4 top-4 z-[100] -translate-y-24 rounded bg-primary px-4 py-3 text-primary-foreground focus:translate-y-0"
-      >
-        Skip to content
-      </a>
-      <SiteHeader active="experiments" />
-      {curator && CuratorPage ? (
-        <Suspense
-          fallback={
-            <main id="main-content" className="p-8" role="status">
-              Loading reference review…
-            </main>
-          }
-        >
-          <CuratorPage />
-        </Suspense>
-      ) : collectionId ? (
-        collection ? (
-          <Suspense
-            fallback={
-              <main
-                id="main-content"
-                className="mx-auto max-w-7xl px-5 py-12"
-                role="status"
-              >
-                Loading collection…
-              </main>
-            }
-          >
-            <CollectionBrowser key={collection.id} collection={collection} />
-          </Suspense>
-        ) : (
-          <main
-            id="main-content"
-            className="mx-auto max-w-3xl space-y-5 px-5 py-16"
-          >
-            <h1 className="text-3xl font-semibold">Collection not found</h1>
-            <p className="text-muted-foreground">
-              This collection isn’t in the library.
-            </p>
-            <Button asChild>
-              <a href="?view=experiments">Browse experiments</a>
-            </Button>
-          </main>
-        )
-      ) : !id ? (
+    <div className="min-h-screen bg-surface-sunken">
+      <SkipLink />
+      <TopNav />
+      {!id ? (
         <ExperimentDirectory />
       ) : experiment ? (
         <ExperimentWorkspace key={experiment.id} experiment={experiment} />
       ) : (
         <main
           id="main-content"
-          className="mx-auto max-w-3xl space-y-5 px-5 py-16"
+          className="mx-auto max-w-2xl space-y-3 px-6 py-16"
         >
-          <h1 className="text-3xl font-semibold">Experiment not found</h1>
-          <p className="text-muted-foreground">
-            This experiment isn’t in the library. Browse all experiments to find
+          <h1 className="text-2xl font-bold">Pattern not found</h1>
+          <p className="text-sm text-muted-foreground">
+            This pattern isn’t in the library. Browse every pattern to find
             another.
           </p>
-          <Button asChild>
-            <a href="?view=experiments">Browse experiments</a>
+          <Button asChild className="mt-2">
+            <a href="?view=experiments">Browse growth patterns</a>
           </Button>
         </main>
       )}

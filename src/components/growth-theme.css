@@ -1,4 +1,5 @@
-/* Palette boundaries only. Components own explicit surface/foreground pairs.
+/* DesignStack scope boundaries: amber growth, neutral product context.
+ * Palette boundaries only. Components own explicit surface/foreground pairs.
  * Do not paint backgrounds here: transparent controls and SVG groups cannot
  * safely infer a surface. Source colours live in tokens.json.
  */
@@ -21,6 +22,7 @@
   --context-surface-raised: var(--surface-raised);
   --context-inverse: var(--inverse);
   --context-inverse-foreground: var(--inverse-foreground);
+  --context-inverse-muted-foreground: var(--inverse-muted-foreground);
   --context-overlay: var(--overlay);
   --context-foreground: var(--foreground);
   --context-muted-foreground: var(--muted-foreground);
@@ -80,6 +82,7 @@
   --surface-raised: var(--growth-surface-raised);
   --inverse: var(--growth-inverse);
   --inverse-foreground: var(--growth-inverse-foreground);
+  --inverse-muted-foreground: var(--growth-inverse-muted-foreground);
   --overlay: var(--growth-overlay);
   --foreground: var(--growth-foreground);
   --muted-foreground: var(--growth-muted-foreground);
@@ -130,6 +133,7 @@
   --surface-raised: var(--context-surface-raised);
   --inverse: var(--context-inverse);
   --inverse-foreground: var(--context-inverse-foreground);
+  --inverse-muted-foreground: var(--context-inverse-muted-foreground);
   --overlay: var(--context-overlay);
   --foreground: var(--context-foreground);
   --muted-foreground: var(--context-muted-foreground);
@@ -191,6 +195,7 @@
   --color-surface-raised: var(--surface-raised);
   --color-inverse: var(--inverse);
   --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted-foreground: var(--inverse-muted-foreground);
   --color-overlay: var(--overlay);
   --color-foreground: var(--foreground);
   --color-muted-foreground: var(--muted-foreground);
@@ -244,6 +249,6 @@
   }
 
   :where(.growth-context) {
-    color-scheme: dark;
+    color-scheme: light;
   }
 }

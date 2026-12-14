@@ -53,7 +53,7 @@ export function GrowthLegend({ className }: { className?: string }) {
   );
 }
 
-const CHANNEL = "blueprint-growth-guide";
+const CHANNEL = "growth-patterns-guide";
 export function sendGrowthGuide(
   frame: HTMLIFrameElement | null,
   command: "start" | "stop" | "status",
@@ -240,9 +240,9 @@ export function GrowthEducation({ experimentId }: { experimentId: string }) {
         duration: 220,
         smoothScroll: false,
         overlayColor: getComputedStyle(document.documentElement)
-          .getPropertyValue("--blue-950")
+          .getPropertyValue("--base-900")
           .trim(),
-        overlayOpacity: 0.55,
+        overlayOpacity: 0.5,
         stagePadding: 5,
         stageRadius: 8,
         disableActiveInteraction: true,

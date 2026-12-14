@@ -12,7 +12,7 @@ async function audit() {
       },
     });
     console.info(
-      "BLUEPRINT_A11Y",
+      "GROWTH_PATTERNS_A11Y",
       JSON.stringify({
         violations: result.violations.map((v) => ({
           id: v.id,

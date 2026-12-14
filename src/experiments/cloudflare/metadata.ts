@@ -7,8 +7,8 @@ const common = {
   status: "Ready for review" as const,
   sourceAccess: "Inspected" as const,
   neutralizedVisuals: [
-    "Cloudflare branding and decorative treatment become shared blueprint surfaces. Account identifiers, project names and usage values become generic context.",
-    "The desktop shell retains its sidebar, header and content relationships. Yellow identifies the complete bounded intervention, including its own controls; surrounding product regions remain blue.",
+    "Cloudflare branding and decorative treatment become shared DesignStack surfaces. Account identifiers, project names and usage values become generic context.",
+    "The desktop shell retains its sidebar, header and content relationships. Yellow identifies the complete bounded intervention, including its own controls; surrounding product regions remain neutral.",
   ],
 };
 
@@ -114,7 +114,7 @@ export const cloudflareExperiments: Experiment[] = [
       "Checkout is a local boundary preview with disabled payment fields; no billing details, terms, purchase or subscription are submitted.",
       "Enterprise contact and other uninspected destinations remain explicitly bounded. A paid existing relationship was not established.",
       "The source CPU discrepancy is preserved, not reconciled into a new promise. Captured prices are reference copy, not a live pricing guarantee.",
-      "The Workers & Pages standalone Upgrade and usage region remain blue context in this experiment; they are not a separate admitted item.",
+      "The Workers & Pages standalone Upgrade and usage region remain neutral context in this experiment; they are not a separate admitted item.",
       "Narrow-screen reflow is a prototype adaptation; the reference viewport is desktop.",
     ],
     reviewNotes: [
@@ -181,7 +181,7 @@ export const cloudflareExperiments: Experiment[] = [
     ],
     reviewNotes: [
       "Jev returned needs_review: premium gate confidence 1.00, monetization confidence 0.93 and proposition growth-role confidence 0.99, with an uncertain View pricing component role.",
-      "Manual inspection resolves the complete bounded card as the intervention. View pricing is an alternative within the gate, while plain navigation and checkout fields stay blue context. This is a manual decision, not Jev endorsement.",
+      "Manual inspection resolves the complete bounded card as the intervention. View pricing is an alternative within the gate, while plain navigation and checkout fields stay neutral context. This is a manual decision, not Jev endorsement.",
       "A refined review submission was rejected by automatic approval review over account-usage context and downstream authorization. It was not retried.",
       "Evidence, limits and completed local review are recorded in docs/experiments/cf-containers-gate.md.",
     ],
@@ -233,7 +233,7 @@ export const cloudflareExperiments: Experiment[] = [
       "What's on the agenda?",
     ],
     assumptions: [
-      "The entire event banner is the smallest complete advertising proposition. The agent promotion stays blue context in this experiment and retains its own separate experiment.",
+      "The entire event banner is the smallest complete advertising proposition. The agent promotion stays neutral context in this experiment and retains its own separate experiment.",
       "The scope ends at external handoff. Learn more opens the observed public event URL in a new tab; this wireframe does not recreate registration, ticket selection or payment.",
       "Speaker portraits become restrained generic circles. The destination's ticket prices substantiate classification and remain reference evidence, not added dashboard banner copy or a live pricing guarantee.",
       "The speaker-page URL is an observed handoff; its content remains uninspected. Attendance, ticket ownership, paid account status, conversion and later outcomes are unknown.",

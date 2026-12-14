@@ -489,7 +489,7 @@ function CreationDialog({
                   className={cn(
                     "block w-full rounded-md border border-border bg-card p-5 text-card-foreground text-left transition-colors hover:bg-secondary",
                     focusClass,
-                    !gate && "growth-scope focus-visible:outline-ring-inverse",
+                    !gate && "growth-scope focus-visible:outline-ring",
                   )}
                 >
                   <span className="flex items-center gap-2 text-sm font-medium">
@@ -537,7 +537,7 @@ function MethodCard({
       className={cn(
         "block w-full rounded-md border border-border bg-card p-5 text-card-foreground text-left transition-colors hover:bg-secondary motion-reduce:transition-none",
         focusClass,
-        growth && "growth-scope focus-visible:outline-ring-inverse",
+        growth && "growth-scope focus-visible:outline-ring",
       )}
     >
       <span
@@ -664,7 +664,7 @@ function PromptDesign() {
         <Button
           variant="outline"
           disabled={!prompt.trim()}
-          className="growth-scope min-w-0 flex-1 basis-full justify-between bg-card focus-visible:outline-ring-inverse sm:basis-0"
+          className="growth-scope min-w-0 flex-1 basis-full justify-between bg-card focus-visible:outline-ring sm:basis-0"
           onClick={() =>
             setBoundary(
               "Generation was not submitted. This wireframe stops before creating a voice or spending credits.",
@@ -1049,12 +1049,12 @@ function VoiceDiscovery() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search library voices…"
-              className="pl-9 focus-visible:outline-ring-inverse"
+              className="pl-9 focus-visible:outline-ring"
             />
           </div>
           <Button
             variant="outline"
-            className="growth-scope bg-card focus-visible:outline-ring-inverse"
+            className="growth-scope bg-card focus-visible:outline-ring"
             aria-label="Reset voice filters"
             onClick={() => {
               setQuery("");
@@ -1069,7 +1069,7 @@ function VoiceDiscovery() {
         <div className="mt-3 flex flex-wrap gap-2">
           <Select value={language} onValueChange={setLanguage}>
             <SelectTrigger
-              className="growth-scope w-36 focus-visible:outline-ring-inverse"
+              className="growth-scope w-36 focus-visible:outline-ring"
               aria-label="Voice language"
             >
               <SelectValue />
@@ -1084,7 +1084,7 @@ function VoiceDiscovery() {
               key={item}
               variant={category === item ? "secondary" : "outline"}
               className={cn(
-                "growth-scope px-3 focus-visible:outline-ring-inverse",
+                "growth-scope px-3 focus-visible:outline-ring",
                 category !== item && "bg-card",
               )}
               aria-pressed={category === item}
@@ -1211,7 +1211,7 @@ function VoiceDiscovery() {
               className={cn(
                 "growth-scope flex min-h-36 items-center gap-3 rounded-md border border-border bg-surface-raised p-3 text-foreground text-left hover:bg-secondary",
                 focusClass,
-                "focus-visible:outline-ring-inverse",
+                "focus-visible:outline-ring",
               )}
               onClick={() => {
                 setSelectedCollection(item.title);
@@ -1533,7 +1533,7 @@ function Opportunities() {
       >
         <Select value={language} onValueChange={setLanguage}>
           <SelectTrigger
-            className="growth-scope w-36 focus-visible:outline-ring-inverse"
+            className="growth-scope w-36 focus-visible:outline-ring"
             aria-label="Opportunity language"
           >
             <SelectValue />
@@ -1552,7 +1552,7 @@ function Opportunities() {
             key={item}
             variant={category === item ? "secondary" : "outline"}
             className={cn(
-              "growth-scope px-3 focus-visible:outline-ring-inverse",
+              "growth-scope px-3 focus-visible:outline-ring",
               category !== item && "bg-card",
             )}
             aria-pressed={category === item}

@@ -180,7 +180,7 @@
   gap: 8px;
 }
 .cf-agent-pill:focus-visible {
-  outline-color: var(--ring-inverse);
+  outline-color: var(--ring);
 }
 .cf-agent-symbols {
   white-space: nowrap;

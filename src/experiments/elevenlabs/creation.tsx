@@ -873,7 +873,7 @@ function CategoryTiles({
           variant={selected === item ? "secondary" : "outline"}
           aria-pressed={selected === item}
           className={cn(
-            "growth-scope relative h-auto min-w-0 flex-col justify-end gap-4 whitespace-normal px-2 py-3 text-left focus-visible:outline-ring-inverse",
+            "growth-scope relative h-auto min-w-0 flex-col justify-end gap-4 whitespace-normal px-2 py-3 text-left focus-visible:outline-ring",
             selected !== item && "bg-card",
           )}
           onClick={() => onSelect(selected === item ? "" : item)}
@@ -1520,7 +1520,7 @@ function VisualWireframe() {
             .map((label) => (
               <button
                 key={label}
-                className="growth-scope group min-w-0 overflow-hidden rounded-md border border-border bg-card text-card-foreground text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring-inverse"
+                className="growth-scope group min-w-0 overflow-hidden rounded-md border border-border bg-card text-card-foreground text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 onClick={() => setSelected(examples.indexOf(label))}
                 aria-label={`Open ${label} example`}
               >

@@ -18,7 +18,7 @@
 | Region                        | Source measurement or ratio           | Wireframe treatment          |
 | ----------------------------- | ------------------------------------- | ---------------------------- |
 | App frame and columns         | <Dimensions; estimates labeled>       | <Preserved relationship>     |
-| Focal component and neighbors | <Widths, heights, gutters, alignment> | <Yellow focus, blue context> |
+| Focal component and neighbors | <Widths, heights, gutters, alignment> | <Yellow focus, neutral context> |
 
 ## Prototype decisions and limits
 

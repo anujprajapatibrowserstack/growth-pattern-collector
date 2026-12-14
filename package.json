@@ -1,7 +1,7 @@
 {
-  "name": "blueprint-wireframe-kit",
+  "name": "browserstack-growth-patterns",
   "private": true,
-  "version": "0.3.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -10,24 +10,11 @@
     "format": "prettier --write src scripts vite.config.ts tsconfig.json package.json index.html README.md .github/workflows/deploy.yml",
     "tokens:build": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/check-tokens.mjs",
-    "curator:check": "node --experimental-strip-types --test scripts/curator-core.test.ts",
-    "search:check": "node --experimental-strip-types --test scripts/search-core.test.ts",
-    "search:quality": "node scripts/check-search-quality.mjs --fixtures scripts/search-quality.fixtures.json",
     "predev": "npm run tokens:build",
-    "prebuild": "npm run tokens:build && npm run tokens:check",
-    "search:worker:check": "node workers/search/build-catalog.mjs && tsc --project workers/search/tsconfig.json && node --experimental-strip-types --test workers/search/*.test.ts",
-    "search:worker:build": "wrangler deploy --config workers/search/wrangler.toml --dry-run",
-    "search:worker:dev": "wrangler dev --config workers/search/wrangler.toml --local",
-    "search:worker:deploy": "wrangler deploy --config workers/search/wrangler.toml",
-    "site:build": "node scripts/build-protected-site.mjs",
-    "site:check": "tsc --project workers/references/tsconfig.json && node --experimental-strip-types --test workers/references/*.test.ts",
-    "site:dev": "wrangler dev --config workers/references/wrangler.toml --local --port 8788",
-    "site:deploy": "npm run release:deploy",
-    "release:prepare": "node workers/search/build-catalog.mjs && npm run site:build",
-    "release:deploy": "npm run release:prepare && npm run search:worker:deploy && wrangler deploy --config workers/references/wrangler.toml",
-    "pages:redirect": "node scripts/build-pages-redirect.mjs"
+    "prebuild": "npm run tokens:build && npm run tokens:check"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "driver.js": "^1.9.0",
@@ -44,11 +31,9 @@
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.3",
     "axe-core": "^4.13.0",
-    "esbuild": "^0.28.2",
     "prettier": "^3.9.9",
     "tailwindcss": "^4.1.13",
     "typescript": "~5.9.2",
-    "vite": "^7.1.7",
-    "wrangler": "^4.147.0"
+    "vite": "^7.1.7"
   }
 }

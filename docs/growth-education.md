@@ -1,16 +1,16 @@
 # Growth education
 
-Yellow identifies the growth intervention being studied. Blue retains the product environment that makes its placement and timing understandable. This is the library's analytical annotation, not a claim about the source product's visual design or measured performance.
+Yellow — DesignStack's amber `attention` ramp — identifies the growth intervention being studied. Neutral DesignStack gray retains the product environment that makes its placement and timing understandable. This is the library's analytical annotation, not a claim about the source product's visual design or measured performance.
 
 **Guide me is the only growth explanation interface.** The 4 October 2026 simplification removes the separate `?` buttons, growth tooltips, and pinned help popovers. Keep explanations in the shared Driver.js walkthrough, with the visible color key. Existing product controls and source copy remain intact.
 
 ## Color has a specific job
 
-Use shared monochromatic `--growth-*` tokens through `growth-scope`. Scope chooses a palette only; every theme boundary also needs an explicit surface and matching foreground, either from the shared component or semantic utilities. Use `growth-context` with its own blue paint pair for nested environment regions. Portals need an explicit scope; SVG groups need painted shapes beneath their text. Follow [Colour tokens and theme boundaries](tokens.md), with live pairings and shared-control specimens in **Foundations → Yellow growth**. Blue remains the default.
+Use shared monochromatic `--growth-*` tokens through `growth-scope`. Scope chooses a palette only; every theme boundary also needs an explicit surface and matching foreground, either from the shared component or semantic utilities. Use `growth-context` with its own neutral paint pair for nested environment regions. Portals need an explicit scope; SVG groups need painted shapes beneath their text. Follow [Colour tokens and theme boundaries](tokens.md). Neutral remains the default.
 
-Color the complete visible group that contains the studied mechanism: the whole invitation or announcement modal, promotion card, recommendation panel, or offer banner. Include its header, tabs, controls, body, illustration, and footer so the user sees one coherent yellow chunk. Do not create a yellow rectangle around a paragraph inside a blue card, or leave blue strips within the same intervention. If one promotion card contains two related offers, color the whole card consistently in either study; Guide me can still point to the offer being explained. Keep separate product navigation, unrelated panels, and the surrounding page blue. This container-based preference follows Anuj’s 7 October 2026 correction. It does not make every primary action or paid feature a growth intervention.
+Color the complete visible group that contains the studied mechanism: the whole invitation or announcement modal, promotion card, recommendation panel, or offer banner. Include its header, tabs, controls, body, illustration, and footer so the user sees one coherent yellow chunk. Do not create a yellow rectangle around a paragraph inside a neutral card, or leave neutral strips within the same intervention. If one promotion card contains two related offers, color the whole card consistently in either study; Guide me can still point to the offer being explained. Keep separate product navigation, unrelated panels, and the surrounding page neutral. This container-based preference follows Anuj’s 7 October 2026 correction. It does not make every primary action or paid feature a growth intervention.
 
-Use the same scopes in index thumbnails. The library shell, card surfaces, source/date pills, and filter surroundings remain blue. The index deliberately uses yellow goal badges and a checked yellow text role for approved leading verbs, following [Index design](index-design.md). Preserve panel proportions, context, and source density; annotation must not enlarge the focal component.
+Use the same scopes in index thumbnails. The BrowserStack shell, card surfaces, company/date text, and filter surroundings remain neutral. The index deliberately uses amber goal badges, following [Index design](index-design.md). Preserve panel proportions, context, and source density; annotation must not enlarge the focal component.
 
 ## Write the guide at the mechanism
 
@@ -39,7 +39,7 @@ Example: **Show the added benefits** — “Higher limits and added support show
 
 ## Review the distinction
 
-Inspect the full-context preview, starting screen, and relevant follow-up states at desktop and narrow widths. Verify only intended mechanisms are yellow, context stays blue, proportions and copy remain intact, and no growth `?` buttons remain. Exercise Guide me Next/Back/End, keyboard dismissal and focus recovery, dialog targets, and newly opened flow states. Check supported themes and the token contrast checks.
+Inspect the full-context preview, starting screen, and relevant follow-up states at desktop and narrow widths. Verify only intended mechanisms are yellow, context stays neutral, proportions and copy remain intact, and no growth `?` buttons remain. Exercise Guide me Next/Back/End, keyboard dismissal and focus recovery, dialog targets, and newly opened flow states. Check supported themes and the token contrast checks.
 
 Use the [canonical reference workflow](reference-workflow.md) for capture, index integration, and local handoff. Keep unverified intent and proposed outcomes in the shared Design intent record. Publishing requires an explicit request for the current revision.
 

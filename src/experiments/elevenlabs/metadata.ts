@@ -129,7 +129,7 @@ export const elevenLabsExperiments: Experiment[] = activeElevenLabsIds.map(
       observations: [pattern.trigger, pattern.observed, pattern.nextState],
       preservedCopy: pattern.copy,
       neutralizedVisuals: [
-        "Source branding, artwork, media, and decorative treatments are replaced with shared blueprint surfaces and neutral placeholders.",
+        "Source branding, artwork, media, and decorative treatments are replaced with shared DesignStack surfaces and neutral placeholders.",
         "Supporting containers retain the placement and relative scale of the focused interaction while unrelated content is abstracted.",
       ],
       assumptions: [
@@ -140,7 +140,7 @@ export const elevenLabsExperiments: Experiment[] = activeElevenLabsIds.map(
       reviewNotes: [
         "Original observations, copy, evidence relationships, and inspection limits are retained in the ElevenLabs research catalog.",
         "The 4 October 2026 growth-only review retains this observed intervention as an individually filterable wireframe. Ordinary product controls remain context, and the original research archive remains intact.",
-        "The 7 October 2026 color-boundary review keeps each highlighted card, modal, or panel yellow as a complete visible component, including its controls and chrome. Surrounding application context remains blue.",
+        "The 7 October 2026 color-boundary review keeps each highlighted card, modal, or panel yellow as a complete visible component, including its controls and chrome. Surrounding application context remains neutral.",
       ],
       growth: pattern.growth,
     };

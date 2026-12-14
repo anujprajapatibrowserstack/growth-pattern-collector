@@ -62,7 +62,7 @@
   font-weight: 400;
 }
 .linear-wireframe .linear-signup-button:focus-visible {
-  outline-color: var(--ring-inverse);
+  outline-color: var(--ring);
 }
 .linear-context-item {
   display: flex;

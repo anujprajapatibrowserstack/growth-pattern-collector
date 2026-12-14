@@ -1,5 +1,5 @@
 /**
- * Blueprint's working growth taxonomy, adapted from the supplied research note.
+ * The library's working growth taxonomy, adapted from the supplied research note.
  * Classifications describe intended behavior, not demonstrated impact.
  * The source's unresolved citation markers are deliberately not reproduced.
  */

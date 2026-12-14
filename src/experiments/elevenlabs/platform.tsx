@@ -133,7 +133,7 @@ function BasicSeats() {
         <DialogTrigger asChild>
           <button
             type="button"
-            className="growth-scope w-full rounded-md border border-border bg-card p-3 text-card-foreground text-left shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring-inverse"
+            className="growth-scope w-full rounded-md border border-border bg-card p-3 text-card-foreground text-left shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <Users className="mb-3 size-5" aria-hidden="true" />
             <span className="block text-sm font-medium">
@@ -252,7 +252,7 @@ function Affiliate() {
         <DialogTrigger asChild>
           <Button
             variant="outline"
-            className="growth-scope h-auto min-h-control-default w-full whitespace-normal bg-card py-2 focus-visible:outline-ring-inverse"
+            className="growth-scope h-auto min-h-control-default w-full whitespace-normal bg-card py-2 focus-visible:outline-ring"
           >
             Become an affiliate
           </Button>
@@ -701,7 +701,7 @@ function AgentTemplates() {
                     type="button"
                     aria-pressed={selected.title === template.title}
                     className={cn(
-                      "growth-scope min-h-[150px] min-w-0 rounded-md border bg-card p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring-inverse",
+                      "growth-scope min-h-[150px] min-w-0 rounded-md border bg-card p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                       selected.title === template.title
                         ? "border-border-strong bg-selected text-selected-foreground"
                         : "border-border text-card-foreground hover:bg-secondary",
@@ -1186,7 +1186,7 @@ function ApiQuickstart() {
               <Button
                 key={label}
                 variant="outline"
-                className="growth-scope h-auto min-h-12 min-w-0 justify-start whitespace-normal bg-card py-2 text-left focus-visible:outline-ring-inverse"
+                className="growth-scope h-auto min-h-12 min-w-0 justify-start whitespace-normal bg-card py-2 text-left focus-visible:outline-ring"
                 onClick={() => boundary(label)}
               >
                 <Icon aria-hidden="true" />

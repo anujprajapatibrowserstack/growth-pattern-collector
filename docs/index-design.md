@@ -1,77 +1,71 @@
-# Experiment index
+# Pattern index
 
 ## Purpose
 
-This is a curated growth-pattern reference library for Anuj's design practice. Its main jobs are to recognize a growth intervention, find a relevant experiment, open its wireframe or source, and return later without losing context. Visual restraint remains part of the kit: clear hierarchy and precise behavior matter more than ornament.
+This is a curated growth-pattern reference library, presented as a BrowserStack internal tool built with DesignStack. Its main jobs are to recognize a growth intervention, find a relevant pattern, open its wireframe or source, and return later without losing context. Clear hierarchy and precise behavior matter more than ornament.
 
-This document owns the directory and reference-viewer contract. Follow [Reference workflow](reference-workflow.md) for the end-to-end process from a pasted reference to a locally reviewed index item.
+This document owns the index and reference-viewer contract. Follow [Reference workflow](reference-workflow.md) for the end-to-end process from a pasted reference to a locally reviewed index item.
 
 ## Page structure
 
-The experiment library is the default homepage. Every library page shares three main links: **Experiments**, **Growth guide**, and **UI kit**. The logo returns to the experiment library. The UI kit has its own Components, Styles, and How to use sections; it does not repeat the growth guide or show duplicate component category controls.
+The patterns index is the only page. There is no component gallery, growth guide page, collection browser or search service. Older `?view=kit`, `?view=guide` and collection links fall back to the index; experiment links keep working.
 
-Use `?view=experiments` for the library, `?view=guide` for growth definitions, and `?view=kit` for the kit. Preserve old experiment links and legacy kit/guide anchors. Keep search and filters in experiment return links.
+- **Top navigation** (`TopNav` in `src/components/bstack-shell.tsx`): the dark DesignStack product bar with the BrowserStack globe, “BrowserStack”, and the product name **Growth Patterns**. The logo returns to the index. Do not add other products, account menus or invented navigation.
+- **Left rail** (desktop): **Growth goal** and **Company** sections with counts. Selecting an item filters the single result list. Under 1024px the rail is replaced by two Selects above the results.
+- **Page heading**: title **Growth patterns**, one sentence explaining the amber/neutral distinction, a meta row (pattern count, company count, last update) and underline **format** tabs (All formats, Single screen, Multi-step flow, Interactive experience) with counts.
+- **Toolbar**: keyword search, result count, **Clear all** when filters are active, the growth colour key, and Sort.
+- **Card grid**: one column on narrow screens, two at `md`, three at `xl`.
 
-## Composition and writing
+Use `?view=experiments` for the index and `?view=experiments&experiment=<id>` for a pattern. Filters live in `q`, `goal`, `type`, `source` and `sort`. Keep them in experiment return links and breadcrumbs.
 
-- Use a two-column desktop gallery and one column on narrow screens. Keep preview aspect ratios consistent and landscape, with enough space to reveal the experiment's distinctive structure.
-- Use the darker semantic `surface-sunken` role for gallery cards, with a quiet outline and small shadow. Keep generous shared gaps between cards and consistent spacious preview padding; do not tune gutters independently for individual entries. The preview must retain its full composition inside that space.
-- Previews are recognition aids. Preserve the full composition and the surrounding containers that explain the focal component's placement; do not crop it into isolation or inflate it. Use yellow for the studied intervention and blue for context. Abstract inner content, keep previews static and lightweight, and make different structures recognizable.
-- Place the title and task-focused sentence directly under the preview. Show the source, primary goal, and full added date in wrapping pills using the kit Badge. Goal badges use the yellow growth theme and its explicit surface/foreground pair; source and date retain blue context. Store the original local-calendar addition date in `addedAt`, independently of `updatedAt`; format it as “Added 3 October 2026.” The initial Notion and Steam dates come from their first addition commits. Omit type, status, separator dots, and recording counts from cards; keep type available as a filter.
-- Use plain, recognizable names and preserve existing IDs for retained items. Highlight a title's first word in yellow only when it matches the shared explicit verb allowlist. Do not treat every first word as a verb: “Feature,” “Discovery,” and “Event” stay ordinary text. Use the checked semantic growth-highlight role for yellow text on blue, not a raw palette shade.
-- Keep instructions short and specific to the next action. Avoid long introductory explanations, repeated footer advice, decorative eyebrow text, or a competing marketing voice.
-- Treat library titles and descriptions as navigation copy. Improve their clarity without rewriting the original copy preserved inside an experiment. Apply targeted feedback to the shared rule or component responsible, keeping unrelated composition intact.
-- Make title and preview links open the experiment. Keep the design-intent disclosure separate from the link. Original references are accessed through the toggle inside each experiment, with no reference footer on index cards.
+## Cards
+
+- White DesignStack card (`bg-card`, `border-border`, 8px radius, `shadow-sm`). The thumbnail sits in a `surface-sunken` well at a consistent landscape ratio with even padding; do not tune gutters per entry.
+- Previews are recognition aids. Preserve the full composition and the containers that explain the focal component's placement; do not crop it into isolation or inflate it. Amber marks the studied intervention and neutral the context. Keep previews static and lightweight; do not mount live experiments in the index.
+- Under the preview: a quiet “Company · Format” line, the title (the card's single stretched link), a short task-focused summary, the amber goal badge and “Added 13 Oct 2026”. Store the original local-calendar addition date in `addedAt`, independently of `updatedAt`.
+- Use plain, recognizable names and preserve existing IDs. Treat library titles and descriptions as navigation copy; never rewrite original copy preserved inside an experiment.
+- No status text, separator dots, recording counts, reference footers or decorative eyebrows on cards. The full Design intent record lives on the pattern page.
+
+## Pattern page
+
+- Breadcrumb **Growth patterns › Company › Title**. Company links to the index filtered by that company; Growth patterns restores the previous filters.
+- DesignStack page heading with title, summary, amber goal badge, company, format and added date, then underline tabs **Wireframe / Original reference**.
+- The wireframe sits in a white card with a toolbar: colour key, Guide me state, Restart, Full screen and **Guide me** (primary).
+- **Design intent** and **About this wireframe** are open/closed disclosure cards below. Design intent goal links open the index filtered by that goal.
 
 ## Design intent
 
-Use **Design intent**, not the nutritional metaphor. Preserve the structured classification and its distinctions in [the data contract](design-intent.md).
+Preserve the structured classification in [the data contract](design-intent.md): Goal, Also supports when present, Who it’s for, What people do, How it may help, Format, and What to measure, with reasoning and measurement limits as a plain footnote. Use the shared `DesignIntent` renderer and its Lucide field icons (Target, GitBranch, Users, Route, Cog, PanelsTopLeft, ChartColumn) beside visible labels.
 
-Show the primary goal in a yellow pill beside the source and date. Keep the disclosure summary to **Design intent** and its chevron. Put the complete record inside: Goal, Also supports when present, Who it’s for, What people do, How it may help, Format, and What to measure. The underlying classification fields stay unchanged. Show reasoning and measurement limits as a plain footnote, without a second nested disclosure. Do not make the classification table taller or more visually dominant than the recognition preview by default.
-
-Use the shared `DesignIntent` renderer on cards, experiment pages, and examples. Its Lucide icons identify each field consistently: Target for Goal, GitBranch for Also supports, Users for Who it’s for, Route for What people do, Cog for How it may help, PanelsTopLeft for Format, and ChartColumn for What to measure. Keep these icons decorative beside visible labels; they do not replace the labels.
-
-Keep the eight growth categories and three overarching outcomes unchanged. The **Growth guide** remains the shared source for their meaning. Proposed outcomes are hypotheses, not claims of observed improvement.
+Keep the eight growth categories and three overarching outcomes unchanged; `src/growth/taxonomy.ts` is the source for their names and meaning. Proposed outcomes are hypotheses, not claims of observed improvement.
 
 ## Find and return
 
-- Search titles, source names, summaries, focus, observed behavior, original copy, inspection limits, and design-intent fields. Match both primary and secondary goals. Use stable goal and type values from the shared definitions.
-- Put a large, full-width search field above the rectangular goal buttons. Support finding a known name and describing a design need. Keep the search surface blue; it is a library control. Follow it with the goal row, then Company/Format/sort controls. Company and Format are the visible labels for the existing source and type filters; their URL values remain unchanged. Include **All** and only categories with coverage in the active catalog, including supported secondary goals. Use the shared taxonomy for labels and ordering so newly represented goals appear automatically; do not maintain a separate hard-coded category list or show empty taxonomy categories.
-- Keep the goal row keyboard-operable with visible selection and focus, and let it scroll within its own container on narrow screens. Icons accompany visible labels. Do not duplicate goal selection in a dropdown below it.
-- Use the kit's shared Select for Company, Format, and sort controls so icon spacing, keyboard behavior, and menu styling stay consistent with the component library.
-- Show the result count and a useful empty state with one clear reset action. Preserve selected filters while editing the query.
-- Keep search, search mode, sort, and filters in the URL. Opening either an experiment or its original reference, then returning to the directory, should preserve that context. Existing unfiltered experiment links must continue to work.
-- Use **Experiments** consistently for library entries and result counts. Label the search **Search experiments**, with a **Search** button and example placeholder. Keep service/model names out of ordinary search controls. Use **Clear search and filters** for actions that reset both. Offer recently updated and alphabetical order, plus Best match while a query is present. Typing gives keyword matches; submitting an idea in the local library uses TypeSafe to rank the active catalog. Goal, source, and type refine those ranked results without extra inference. Never apply the old literal-query filter again after semantic retrieval. A meaningful no-match is preferable to forced unrelated suggestions. See [Search behavior](search.md).
+- Search is keyword-only and runs in the browser over titles, company, summaries, `src/experiments/descriptions.ts`, focus, observed behavior, original copy and design-intent fields. All words must match. There is no semantic search, model service or search Worker.
+- Goal filters match primary and secondary goals. Counts are faceted: each group counts results under the other active filters. Show only goals with coverage in the active catalog, in taxonomy order.
+- Offer **Recently updated** and **Name A–Z** sort, plus **Best match** while a query is present.
+- Show the result count and an empty state with one clear reset action. Preserve filters while editing the query.
+- Rail items, tabs and Selects are keyboard-operable with visible focus and `aria-pressed`/selected state. Icons accompany visible labels.
 
 ## Original references
 
-Use one shared **Wireframe / Original reference** experience, driven by asset metadata. Each record identifies the media type, descriptive label, original filename, source, and availability. Base-path-safe URLs must work locally and on the password-protected Cloudflare site. GitHub Pages redirects old links to the protected site.
+Use one shared **Wireframe / Original reference** view, driven by asset metadata in `reference-manifest.ts`. Each record identifies the media type, label, original filename, source and availability. URLs are relative so the static build works from any base path.
 
-Videos have native controls, a poster, and no autoplay. Images and videos retain their natural aspect ratio and full frame, without zoom-to-fill cropping. New captures follow the full-viewport contract in [Reference workflow](reference-workflow.md). Multiple assets form a labeled sequence so recordings and screenshots are distinct. Opening a reference directly must not flash or require dismissing the wireframe's modal first. Switching views must not leave hidden video playing.
+Videos have native controls, a poster and no autoplay. Images and videos keep their natural aspect ratio and full frame. Multiple assets form a labeled sequence. Opening a reference directly must not flash the wireframe's modal first. Switching views must not leave hidden video playing.
 
-The user's ongoing request to include each experiment's original reference covers the Notion and Steam recordings and the supplied GitHub event-banner screenshot. Preserve the original files; the reference viewer can show source branding and account/workspace context that the wireframe intentionally removes. Do not expose private attachment URLs or local filesystem paths.
+The public originals are the Notion and Steam recordings and the GitHub event screenshot; they ship in `public/references/`. The three separate Steam queue screenshots are unavailable as files; state that plainly.
 
-The three separate Steam queue screenshots are currently unavailable as files. Preserve their provenance and state this limitation plainly; do not recreate or replace them with unrelated video frames. The ongoing workflow includes preserving supplied or captured originals locally. Keep private account/workspace media outside public assets and git; availability and inspection status are separate concerns. On 6 October 2026, Anuj authorized all 51 existing private screenshots behind the same password as the entire website. After login, the shared viewer loads unchanged originals through the protected same-origin endpoint without a second password prompt. Public inclusion is governed by [the project rules](../AGENTS.md).
+Private account and workspace captures (ElevenLabs, Cloudflare, Gamma, Tally, Linear) stay in the gitignored `local-references/` folder and are served only by the development endpoint. The published library has no password, so it never contains them: production shows “Private capture, kept out of the published library” in their place. Do not expose private attachment URLs or local paths.
 
 ## Ownership and publishing
 
-### Imported patterns
+Admit a reference only when it establishes a specific growth intervention, following [Reference workflow](reference-workflow.md). Explicit user requests for a specific reconstruction or inclusion override the default. Each admitted pattern is a normal, independently filterable item; do not bundle a product's patterns into one card or make a source collection a required browsing parent. A deliberately removed ID must not keep opening through a direct, embedded or legacy route.
 
-Admit a reference only when it establishes a specific growth intervention, following [Reference workflow](reference-workflow.md). Standard navigation, task execution, configuration, and transactional review do not become growth patterns merely because they reduce effort or have a proposed metric. Explicit user requests for a specific reconstruction or inclusion override the default.
+The active catalog holds **34 patterns from 8 companies**. The [dated curation record](reviews/2026-10-04/index-curation.md) explains earlier removals.
 
-**Build the wireframe for each admitted pattern and register it as a normal, independently filterable experiment.** Do not bundle a product's patterns into one index card or make a source collection a required browsing parent. Keep source data for provenance without letting the raw research catalog dictate active entries.
+Registry metadata owns the title, company, stable added date, update date, preview choice, scope, classification and asset relationships. Shared components own the shell, card composition, design-intent rendering and media viewing. Individual experiments own their behavior and original copy.
 
-The initial 4 October import produced 33 ElevenLabs wireframes and 36 total entries. The later growth-focused curation removed 17 standalone entries, leaving **16 ElevenLabs patterns and 19 active experiments in total**. The [dated curation record](reviews/2026-10-04/index-curation.md) lists every removal and its reason. Retained items keep their IDs, original dates, observations, copy, design intent, and evidence relationships. Main-index search, goals, Source, and Type operate together on the active registry, with URL state preserved through retained flows and back to the index.
-
-Use restrained schematic previews of each pattern's distinctive structure. Related patterns may share drawing primitives, but a pricing comparison, permission gate, onboarding checklist, composer, and template gallery must be recognizable as different experiences. Keep previews static and lightweight; do not mount every live experiment in the index.
-
-The research catalog may remain the structured source of observations and provenance. It does not replace an interactive wireframe or a reference toggle. Keep all evidence accessible, including coverage-only captures that do not establish a separate growth pattern. Preserve earlier URLs for retained patterns and source filters. A deliberately removed ID must not continue opening an active experiment through a direct, embedded, legacy collection, or related-pattern route; provide the normal unavailable/return-to-index behavior instead. Supporting source states may remain inside a retained flow without restoring a standalone entry.
-
-ElevenLabs account screenshots remain available locally through the development reference endpoint. The website bundle contains metadata and neutral wireframes; the protected Worker adds the selected unchanged original screenshots separately. Reports, provenance and archives remain local. Every page, app asset, reference and search request requires the site session. This restriction concerns asset availability, not whether the source was inspected. It does not change the normal placement of these wireframes in the library.
-
-Registry metadata owns the title, source name, stable added date, update date, preview choice, scope, classification, and asset relationships. Shared components own card composition, design-intent rendering, and media viewing. Individual experiments own their behavior and original copy.
-
-This revision is local first. Including requested reference files does not authorize deployment of the redesigned index. Publish the protected Cloudflare site only after Anuj explicitly requests the current revision. The GitHub Pages workflow publishes a redirect only.
+Work locally first. Publish only after Anuj explicitly requests the current revision. The GitHub Pages workflow is manual (`workflow_dispatch`) and builds the static site without private originals.
 
 ## Review criteria
 

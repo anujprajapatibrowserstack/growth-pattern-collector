@@ -565,7 +565,7 @@ function SharingDialog({
         >
           <Button
             variant="outline"
-            className="h-auto w-full justify-start whitespace-normal px-3 py-3 text-left focus-visible:outline-ring-inverse"
+            className="h-auto w-full justify-start whitespace-normal px-3 py-3 text-left focus-visible:outline-ring"
             asChild
           >
             <a
@@ -1025,7 +1025,7 @@ function AudiobookPaths() {
               className={cn(
                 "growth-scope flex min-h-20 min-w-0 items-center gap-3 rounded-md border border-border bg-card text-card-foreground p-3 text-left transition-colors hover:bg-secondary",
                 focus,
-                "focus-visible:outline-ring-inverse",
+                "focus-visible:outline-ring",
               )}
             >
               <span className="shrink-0 rounded-md bg-secondary p-2">
@@ -1237,7 +1237,7 @@ function AudiobookPaths() {
                               onChange={() => setNarration(x.id)}
                               className="sr-only peer"
                             />
-                            <span className="absolute inset-0 rounded-md peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring-inverse" />
+                            <span className="absolute inset-0 rounded-md peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring" />
                             <span className="flex items-center justify-between gap-2">
                               <span>
                                 {x.label}{" "}
@@ -1363,7 +1363,7 @@ function AudiobookPaths() {
                     variant={route === "publish" ? "secondary" : "default"}
                     className={
                       route === "publish"
-                        ? "growth-scope focus-visible:outline-ring-inverse"
+                        ? "growth-scope focus-visible:outline-ring"
                         : undefined
                     }
                     disabled={
