@@ -87,6 +87,8 @@ The Notion and Steam recordings and the GitHub event screenshot are public and s
 
 Work locally first; publish only when explicitly requested for the current revision. `.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages when run manually from the Actions tab (**Deploy growth patterns**). Pushing does not deploy anything.
 
+For a private Claude artifact, build with `npm run build:claude` and publish `dist-claude/`. Claude's viewer owns the page address and blocks links that change it, so this build keeps the current view in memory: patterns, filters, Guide me and Original reference all work, but a pattern has no shareable direct URL there. Embedded wireframes still load as `./index.html?…&embed=1`. See `src/route.ts`.
+
 ## Accessibility
 
 The target is WCAG 2.2 AA. This is a development target, not a certification. For a development-only axe check, add `audit=1` to the index or a pattern URL and read `GROWTH_PATTERNS_A11Y` in the browser console. The token check covers declared colour pairs; rendered states still need visual and keyboard review.

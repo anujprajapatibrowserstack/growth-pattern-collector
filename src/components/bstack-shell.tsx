@@ -46,6 +46,15 @@ export function SkipLink() {
   return (
     <a
       href="#main-content"
+      onClick={(event) => {
+        // Move focus without touching the address, which some hosts own.
+        const main = document.getElementById("main-content");
+        if (!main) return;
+        event.preventDefault();
+        if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+        main.focus();
+        main.scrollIntoView();
+      }}
       className="fixed left-4 top-3 z-[var(--layer-tooltip)] -translate-y-24 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-lg focus:translate-y-0"
     >
       Skip to content

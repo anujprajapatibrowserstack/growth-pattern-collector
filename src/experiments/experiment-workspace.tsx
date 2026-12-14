@@ -38,11 +38,12 @@ import {
   type ReferenceAsset,
 } from "./reference-manifest";
 import "./experiment-workspace.css";
+import { frameSrc, inMemoryRoutes, replaceRoute, routeParams } from "../route";
 
 type ViewMode = "wireframe" | "reference";
 
 function currentMode(): ViewMode {
-  return new URLSearchParams(location.search).get("mode") === "reference"
+  return routeParams().get("mode") === "reference"
     ? "reference"
     : "wireframe";
 }
@@ -54,7 +55,7 @@ const typeLabels = {
 } as const;
 
 function directoryHref() {
-  const current = new URLSearchParams(location.search);
+  const current = routeParams();
   const params = new URLSearchParams({ view: "experiments" });
   for (const key of ["q", "goal", "type", "source", "sort"]) {
     const value = current.get(key);
@@ -69,18 +70,18 @@ function wireframeHref(id: string) {
     experiment: id,
     embed: "1",
   });
-  const current = new URLSearchParams(location.search);
+  const current = routeParams();
   for (const key of ["q", "source", "goal", "type", "sort"]) {
     const value = current.get(key);
     if (value) params.set(key, value);
   }
   if (
     import.meta.env.DEV &&
-    new URLSearchParams(location.search).get("tune") === "1"
+    routeParams().get("tune") === "1"
   ) {
     params.set("tune", "1");
   }
-  return `?${params}`;
+  return frameSrc(params);
 }
 
 function OriginalReference({ asset }: { asset: ReferenceAsset }) {
@@ -183,7 +184,7 @@ export function ExperimentWorkspace({
   const references = experimentReferences[experiment.id] ?? [];
   const [assetId, setAssetId] = useState(
     () =>
-      new URLSearchParams(location.search).get("reference") ??
+      routeParams().get("reference") ??
       references[0]?.id ??
       "",
   );
@@ -225,17 +226,17 @@ export function ExperimentWorkspace({
     if (next === "reference") sendGrowthGuide(frameRef.current, "stop");
     setMode(next);
     if (next === "wireframe") setWireframeVisited(true);
-    const url = new URL(location.href);
-    if (next === "reference") url.searchParams.set("mode", "reference");
-    else url.searchParams.delete("mode");
-    history.replaceState(history.state, "", url);
+    const params = routeParams();
+    if (next === "reference") params.set("mode", "reference");
+    else params.delete("mode");
+    replaceRoute(params);
   }
 
   function changeReference(value: string) {
     setAssetId(value);
-    const url = new URL(location.href);
-    url.searchParams.set("reference", value);
-    history.replaceState(history.state, "", url);
+    const params = routeParams();
+    params.set("reference", value);
+    replaceRoute(params);
   }
 
   const GoalIcon = goalIcons[experiment.growth.primary];
@@ -317,20 +318,39 @@ export function ExperimentWorkspace({
                   >
                     <RotateCcw aria-hidden="true" /> Restart
                   </Button>
-                  <Button
-                    asChild
-                    variant="ghost"
-                    size="sm"
-                    className="experiment-fullscreen"
-                  >
-                    <a href={frameHref} target="_blank" rel="noreferrer">
-                      <Maximize2 aria-hidden="true" /> Full screen
-                      <span className="sr-only">
-                        {" "}
-                        wireframe (opens in a new tab)
-                      </span>
-                    </a>
-                  </Button>
+                  {inMemoryRoutes ? (
+                    // Hosts that own the address cannot open a new tab here.
+                    document.fullscreenEnabled && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="experiment-fullscreen"
+                        onClick={() =>
+                          void frameRef.current
+                            ?.requestFullscreen()
+                            .catch(() => undefined)
+                        }
+                      >
+                        <Maximize2 aria-hidden="true" /> Full screen
+                        <span className="sr-only"> wireframe</span>
+                      </Button>
+                    )
+                  ) : (
+                    <Button
+                      asChild
+                      variant="ghost"
+                      size="sm"
+                      className="experiment-fullscreen"
+                    >
+                      <a href={frameHref} target="_blank" rel="noreferrer">
+                        <Maximize2 aria-hidden="true" /> Full screen
+                        <span className="sr-only">
+                          {" "}
+                          wireframe (opens in a new tab)
+                        </span>
+                      </a>
+                    </Button>
+                  )}
                   <Button
                     ref={guideButtonRef}
                     onPointerDown={(event) => event.preventDefault()}

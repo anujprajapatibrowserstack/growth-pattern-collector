@@ -9,6 +9,7 @@ import { GitHubEventBanner } from "./github-event-banner";
 import { experiments } from "./registry";
 import { ExperimentWorkspace } from "./experiment-workspace";
 import { collectionById } from "../collections/registry";
+import { inMemoryRoutes, navigate, routeHref, routeParams } from "../route";
 const ElevenLabsWireframe = lazy(() =>
   import("./elevenlabs/wireframe").then((module) => ({
     default: module.ElevenLabsWireframe,
@@ -46,7 +47,7 @@ const TallyWireframe = lazy(() =>
 
 function LegacyElevenLabsLink() {
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
+    const params = routeParams();
     const patternId = params.get("pattern");
     if (patternId && experiments.some((entry) => entry.id === patternId)) {
       params.set("experiment", patternId);
@@ -59,7 +60,8 @@ function LegacyElevenLabsLink() {
     params.set("source", "ElevenLabs");
     for (const key of ["collection", "pattern", "section", "flow"])
       params.delete(key);
-    location.replace(`?${params}`);
+    if (inMemoryRoutes) navigate(params);
+    else location.replace(routeHref(params));
   }, []);
   return (
     <main id="main-content" role="status" className="p-8">
@@ -72,7 +74,7 @@ const SteamWorkbench = import.meta.env.DEV
   : null;
 
 export function ExperimentsApp() {
-  const params = new URLSearchParams(location.search);
+  const params = routeParams();
   const id = params.get("experiment");
   const collectionId = params.get("collection");
   const embedded = params.get("embed") === "1";

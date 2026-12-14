@@ -14,6 +14,7 @@ import {
 import { Button, Input } from "../../components/kit";
 import { growthTarget } from "../../components/growth-education";
 import "./cloudflare.css";
+import { navigateParent, routeParams } from "../../route";
 
 type Screen = "home" | "plans" | "containers" | "checkout" | "workers";
 const paidBenefits = [
@@ -1116,12 +1117,12 @@ export function CloudflareWireframe({
       setScreen(next);
       return;
     }
-    const params = new URLSearchParams(location.search);
+    const params = routeParams();
     params.set("view", "experiments");
     params.set("experiment", destination);
     for (const key of ["embed", "mode", "reference", "audit"])
       params.delete(key);
-    window.parent.location.assign("?" + params.toString());
+    navigateParent(params);
   };
   const upgrade = () => {
     setCheckoutOrigin(screen);

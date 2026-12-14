@@ -38,6 +38,7 @@ import {
 import { experiments, type Experiment, type ExperimentType } from "./registry";
 import { ExperimentPreview } from "./experiment-preview";
 import { searchDescriptions } from "./descriptions";
+import { replaceRoute, routeParams } from "../route";
 
 const types: ExperimentType[] = ["Screen", "Flow", "Experience"];
 const typeLabels: Record<ExperimentType, string> = {
@@ -87,7 +88,7 @@ const defaults: Filters = {
 };
 
 function readFilters(): Filters {
-  const params = new URLSearchParams(location.search);
+  const params = routeParams();
   const goal = params.get("goal");
   const type = params.get("type");
   const source = params.get("source");
@@ -233,9 +234,8 @@ export function ExperimentDirectory() {
 
   useEffect(() => {
     const params = filterParams(filters);
-    if (new URLSearchParams(location.search).has("audit"))
-      params.set("audit", "1");
-    history.replaceState(history.state, "", `?${params}`);
+    if (routeParams().has("audit")) params.set("audit", "1");
+    replaceRoute(params);
   }, [filters]);
   useEffect(() => {
     const restore = () => setFilters(readFilters());
