@@ -171,7 +171,7 @@ export function Breadcrumb({
             className="flex min-h-6 items-center rounded-sm hover:text-foreground"
           >
             <Home className="size-4" aria-hidden="true" />
-            <span className="sr-only">{PRODUCT_NAME}</span>
+            <span className="sr-only">All growth patterns, no filters</span>
           </a>
         </li>
         {items.map((item, index) => (
