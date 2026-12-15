@@ -269,9 +269,7 @@ function UpgradeFlow({
               <Button
                 variant="outline"
                 onClick={() =>
-                  setBoundary(
-                    "The yearly branch was not inspected. This prototype stops before an annual commitment.",
-                  )
+                  setBoundary("Yearly checkout isn’t part of this example.")
                 }
               >
                 Continue yearly
@@ -331,9 +329,7 @@ function UpgradeFlow({
               </DialogClose>
               <Button
                 onClick={() =>
-                  setBoundary(
-                    "Payment was not submitted. The observed flow ends at this confirmation.",
-                  )
+                  setBoundary("Nothing is charged in this example.")
                 }
               >
                 Confirm
@@ -459,7 +455,7 @@ function Plans({
               onClick={() => {
                 if (product === "agents") {
                   setBoundary(
-                    "The Agents yearly comparison was not captured. The observed monthly prices remain visible.",
+                    "Yearly Agents prices weren’t captured, so monthly prices stay visible.",
                   );
                 } else {
                   setCadence("yearly");
@@ -475,9 +471,7 @@ function Plans({
               size="sm"
               variant="outline"
               onClick={() =>
-                setBoundary(
-                  "The Talk to Sales entry was observed. A sales inquiry was not opened or submitted.",
-                )
+                setBoundary("Talk to Sales isn’t part of this example.")
               }
             >
               Talk to Sales

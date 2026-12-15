@@ -491,8 +491,7 @@ function Plans({ onBoundary }: { onBoundary: (boundary: Boundary) => void }) {
   const upgrade = (name: string) =>
     onBoundary({
       title: `Upgrade to ${name}`,
-      description:
-        "This local preview stops before checkout. No plan is changed and no payment is made.",
+      description: "Checkout isn’t part of this example. Nothing is charged.",
     });
   return (
     <>
@@ -645,8 +644,7 @@ function Plans({ onBoundary }: { onBoundary: (boundary: Boundary) => void }) {
                   onClick={() =>
                     onBoundary({
                       title: "Contact sales",
-                      description:
-                        "This local preview stops before contacting Gamma. No message is sent and no sales request is created.",
+                      description: "No message is sent in this example.",
                     })
                   }
                 >
@@ -670,8 +668,7 @@ function Plans({ onBoundary }: { onBoundary: (boundary: Boundary) => void }) {
           onClick={() =>
             onBoundary({
               title: "Trust Center",
-              description:
-                "The external Trust Center was not inspected. This local preview stops here.",
+              description: "Not part of this example.",
             })
           }
         >
@@ -683,8 +680,7 @@ function Plans({ onBoundary }: { onBoundary: (boundary: Boundary) => void }) {
           onClick={() =>
             onBoundary({
               title: "Paid plans",
-              description:
-                "The external plan details page was not inspected. This local preview stops here.",
+              description: "Not part of this example.",
             })
           }
         >
@@ -734,8 +730,7 @@ export function GammaWireframe({ patternId }: { patternId: string }) {
   const unobserved = (title: string) =>
     showBoundary({
       title,
-      description:
-        "This destination was not inspected. The local wireframe preserves the visible control and stops here.",
+      description: "Not part of this example.",
     });
   const openSurface = (next: Exclude<Surface, null>) => {
     rememberFocus();
@@ -1046,8 +1041,7 @@ export function GammaWireframe({ patternId }: { patternId: string }) {
                   onClick={() =>
                     showBoundary({
                       title: "Create with AI",
-                      description:
-                        "This local preview stops before generation. No content is created and no Gamma credits are used.",
+                      description: "Nothing is generated in this example.",
                     })
                   }
                 >

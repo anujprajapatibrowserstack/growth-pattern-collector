@@ -98,7 +98,7 @@ function Shell({
                   ? {
                       onClick: () =>
                         setContextNotice(
-                          `${label} is surrounding product context. Its ordinary creation flow is outside this growth experiment.`,
+                          `${label} isn’t part of this example.`,
                         ),
                     }
                   : {})}
@@ -407,9 +407,7 @@ function HomeWireframe({ launch = false }: { launch?: boolean }) {
                     type="button"
                     className={className}
                     onClick={() =>
-                      setContextNotice(
-                        `${label} is surrounding product context. Its ordinary creation flow is outside this growth experiment.`,
-                      )
+                      setContextNotice(`${label} isn’t part of this example.`)
                     }
                   >
                     {content}

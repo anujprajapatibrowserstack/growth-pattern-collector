@@ -180,9 +180,7 @@ function BasicSeats() {
             className="mt-6"
             onSubmit={(event) => {
               event.preventDefault();
-              setNote(
-                "The captured flow ends before sending. This local prototype does not send an invitation.",
-              );
+              setNote("No invitation is sent in this example.");
             }}
           >
             <Label htmlFor="platform-invite-email">Invite colleague</Label>{" "}
@@ -597,9 +595,7 @@ function AgentTemplates() {
       (use === "all" || template.use === use),
   );
   const boundary = (action: string) =>
-    setNote(
-      `${action} is outside the captured gallery. No agent or integration is created in this prototype.`,
-    );
+    setNote(`${action} isn’t part of this example.`);
   return (
     <div className="platform-wireframe platform-agent-shell bg-background text-foreground">
       <CompactRail />
@@ -801,10 +797,6 @@ function AgentTemplates() {
                     <Badge className="mt-4">{selected.integrations}</Badge>
                   </div>
                 </div>
-                <p className="mt-5 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">
-                  Only the gallery description was captured for this template.
-                  Its configuration and preview were not inspected.
-                </p>
               </Card>
             )}
             {note && (
@@ -997,9 +989,7 @@ function ApiQuickstart() {
   const [language, setLanguage] = useState("javascript");
   const [copied, setCopied] = useState(false);
   const boundary = (item: string) =>
-    setNote(
-      `${item} was not inspected in the captured flow. The prototype ends at this overview.`,
-    );
+    setNote(`${item} isn’t part of this example.`);
   const copyCode = async () => {
     try {
       await navigator.clipboard.writeText(quickstartCode);
@@ -1317,9 +1307,7 @@ function ModelOffer() {
             <Button
               size="sm"
               onClick={() =>
-                setNote(
-                  "Credit purchasing is ordinary billing context. This growth experiment focuses on the dated model offer; no payment is submitted.",
-                )
+                setNote("Buying credits isn’t part of this example.")
               }
             >
               <Plus aria-hidden="true" /> Add credits
@@ -1327,11 +1315,7 @@ function ModelOffer() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() =>
-                setNote(
-                  "Automatic top-up is ordinary billing configuration. It is outside this model-offer experiment and no billing setting changes.",
-                )
-              }
+              onClick={() => setNote("Auto top-up isn’t part of this example.")}
             >
               Auto Top Up<Badge className="text-xs">Off</Badge>
             </Button>
@@ -1352,11 +1336,7 @@ function ModelOffer() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() =>
-                setNote(
-                  "Billing details were not inspected. No billing action is available in this prototype.",
-                )
-              }
+              onClick={() => setNote("Billing isn’t part of this example.")}
             >
               <Settings aria-hidden="true" />
               Billing

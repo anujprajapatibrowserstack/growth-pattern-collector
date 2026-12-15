@@ -2,7 +2,10 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { localDesignPlugin } from "./scripts/local-design-plugin";
-import { privateReferencePlugin } from "./scripts/private-reference-plugin";
+import {
+  privateReferenceIncludes,
+  privateReferencePlugin,
+} from "./scripts/private-reference-plugin";
 
 export default defineConfig({
   plugins: [
@@ -10,6 +13,7 @@ export default defineConfig({
     tailwindcss(),
     localDesignPlugin(),
     privateReferencePlugin(),
+    privateReferenceIncludes(),
   ],
   server: {
     host: "127.0.0.1",

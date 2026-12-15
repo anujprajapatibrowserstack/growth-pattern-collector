@@ -159,7 +159,7 @@ export function ExperimentsApp() {
         ) : id === "steam-growth-banners" &&
           SteamWorkbench &&
           params.get("tune") === "1" ? (
-          <Suspense fallback={<p className="p-8">Loading local preview…</p>}>
+          <Suspense fallback={<p className="p-8">Loading…</p>}>
             <SteamWorkbench embedded />
           </Suspense>
         ) : id === "steam-growth-banners" ? (

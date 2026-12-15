@@ -110,7 +110,7 @@ export function GammaCollaborationWireframe() {
   };
   const showBoundary = (
     title: string,
-    description = "This destination was not inspected. The local preview stops here.",
+    description = "Not part of this example.",
   ) => {
     setBoundary({ title, description });
     open("boundary");
@@ -317,7 +317,7 @@ export function GammaCollaborationWireframe() {
                             onClick={() =>
                               showBoundary(
                                 "Learn more",
-                                "The source’s learning destination was not inspected. You can close this preview and create a folder to explore the captured flow.",
+                                "Not part of this example. Close this and create a folder instead.",
                               )
                             }
                           >
@@ -509,7 +509,7 @@ export function GammaCollaborationWireframe() {
                       onClick={() =>
                         showBoundary(
                           "Create with AI",
-                          "Content generation is outside this folder example. No credits are used.",
+                          "Nothing is generated in this example.",
                         )
                       }
                     >

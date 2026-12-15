@@ -1,6 +1,6 @@
 # Colour tokens and theme boundaries
 
-Tokens follow BrowserStack **DesignStack** (`tailwind-config/_default-theme.scss` in the `browserstack/design` repository): the `base` gray ramp for neutral product context, `brand` blue for primary actions, links and focus, and the `attention` amber ramp for the growth palette, with DesignStack radii (4/6/8px), shadows and Inter. There is no live foundations page; `src/tokens.json` and the rendered index and wireframes are the reference.
+Tokens follow BrowserStack **DesignStack** (`tailwind-config/_default-theme.scss` in the `browserstack/design` repository): the `base` gray ramp for neutral product context, `brand` blue for primary actions, links and focus, `attention` amber for warnings, and the library's lemon `yellow` ramp (`yellow-50`…`yellow-950`) for the growth palette, with DesignStack radii (4/6/8px), shadows and Inter. The growth ramp is the original library's, restored after an amber trial made growth surfaces too pale and buttons rust-brown. There is no live foundations page; `src/tokens.json` and the rendered index and wireframes are the reference.
 
 ## One source of truth
 
@@ -8,7 +8,7 @@ Tokens follow BrowserStack **DesignStack** (`tailwind-config/_default-theme.scss
 | ------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Palette and roles   | `src/tokens.json`                             | Canonical colour values and semantic aliases. Palette shades are ingredients; semantic roles define use. |
 | Generated utilities | `scripts/build-tokens.mjs` → `src/tokens.css` | CSS variables and Tailwind colour utilities. Regenerate; never edit generated CSS by hand.               |
-| Theme boundary      | `src/components/growth-theme.css`             | Map semantic roles to amber inside `growth-scope`; restore the neutral aliases inside `growth-context`.  |
+| Theme boundary      | `src/components/growth-theme.css`             | Map semantic roles to yellow inside `growth-scope`; restore the neutral aliases inside `growth-context`. |
 | Component recipe    | `src/components/kit.tsx`                      | Surface, foreground, border, focus, and interaction states for each shared component.                    |
 | Checks              | `scripts/check-tokens.mjs`                    | Token/mapping and contrast checks; inspect rendered compositions as well.                                |
 
@@ -54,13 +54,13 @@ The same base role names work in both themes. The `growth-` tokens are their yel
 | Keyboard focus            | Surrounding supported surface                                             | `ring` with an offset gap; use `ring-inverse` for an inverse surface                                        |
 | Status message            | `<status>-subtle`                                                         | `<status>-text`; pair its hue with clear words or an icon                                                   |
 
-Yellow (amber) ordinary surfaces are light, with dark amber-brown ink. Yellow primary actions and inverse areas are dark and require their light foreground tokens. Never carry ordinary muted or subtle text onto a dark primary/inverse surface. Feedback preserves error, success, warning, and information semantics; it does not become monochromatic merely because it appears in a growth component.
+Yellow ordinary surfaces are light, with dark yellow-brown ink. Form fields use the `field` role (`growth-field` yellow-200 inside a growth scope) so inputs and selects stay visibly yellow. Yellow primary actions and inverse areas are dark and require their light foreground tokens. Never carry ordinary muted or subtle text onto a dark primary/inverse surface. Feedback preserves error, success, warning, and information semantics; it does not become monochromatic merely because it appears in a growth component.
 
 Use `border` and `border-subtle` for decoration. Use `input` or `border-strong` when a boundary is necessary to recognize a control. Do not fade an entire control, text label, or boundary with opacity; use its explicit state roles.
 
 Invalid inputs, checkboxes, radios, and selects use `destructive-text` for their error boundary. The light destructive fill is an action/feedback surface, not a contrasting outline on a light yellow field. The shared recipes own this distinction in both themes.
 
-`growth-highlight` is an explicit cross-theme role for amber text on neutral surfaces; it is checked against every context surface but the current index does not use it. Goal badges use an opaque `growth-scope` secondary surface with its matching dark foreground.
+`growth-highlight` is an explicit cross-theme role for yellow text on neutral surfaces; it is checked against every context surface but the current index does not use it. Goal badges use an opaque `growth-scope` secondary surface with its matching dark foreground.
 
 ## Actions at a colour boundary
 
@@ -77,7 +77,11 @@ Place dark yellow primary buttons inside a light yellow painted component so the
 
 Transparent outline and ghost buttons are valid _inside_ a correctly painted theme container. They must not place dark growth text directly on neutral context. Review hover, pressed, selected, disabled, and focus states at the boundary, not only the default fill.
 
-Every control keeps the standard `ring`, inside or outside a growth container: the DesignStack canvas is light, so the growth-scope ring (`growth-ring`, brand blue) is checked against both growth and context surfaces. Use `ring-inverse` only on a genuinely dark `inverse` surface, such as the top navigation. Earlier wireframes used `ring-inverse` for the old dark-blue canvas; that usage was removed in the DesignStack rebuild. Focus is measured against the adjacent surface, not against the control's label.
+Every control keeps the standard `ring`, inside or outside a growth container: the growth-scope ring (`growth-ring`, yellow-950; a mid yellow-brown in dark mode) is checked against both growth and context surfaces in light and dark. Use `ring-inverse` only on a genuinely dark `inverse` surface, such as the top navigation. Earlier wireframes used `ring-inverse` for the old dark-blue canvas; that usage was removed in the DesignStack rebuild. Focus is measured against the adjacent surface, not against the control's label.
+
+## Dark mode
+
+`themes.dark` in `src/tokens.json` overrides the neutral roles (surfaces, text, borders, focus, feedback) and two growth roles; `scripts/build-tokens.mjs` emits them as `:root[data-theme="dark"]`. Growth components stay light yellow with dark ink in both themes, so a studied component reads the same everywhere. `tokens:check` runs every contrast pair for light and dark. The theme is chosen in the top bar, stored in `localStorage`, defaults to the system setting, and is passed into wireframe frames by `src/theme.ts`; an inline script in `index.html` applies it before first paint.
 
 ## Contrast and verification
 

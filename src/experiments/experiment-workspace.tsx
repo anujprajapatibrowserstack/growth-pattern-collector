@@ -1,14 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  ArrowUpRight,
-  ChevronDown,
-  Image,
-  Maximize2,
-  PanelsTopLeft,
-  RotateCcw,
-  Route,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, Maximize2, RotateCcw, Route, X } from "lucide-react";
 import {
   GrowthLegend,
   isGrowthGuideMessage,
@@ -27,10 +18,8 @@ import {
   SelectItem,
 } from "../components/kit";
 import type { Experiment } from "./registry";
-import { DesignIntent } from "../components/design-intent";
-import { Breadcrumb, PageHeading } from "../components/bstack-shell";
-import { growthCategoryById } from "../growth/taxonomy";
-import { formatAdded, goalIcons } from "./directory";
+import { BackLink } from "../components/bstack-shell";
+import { GoalBadge } from "./directory";
 import { ReferenceViewer } from "../components/reference-viewer";
 import {
   experimentReferences,
@@ -43,16 +32,8 @@ import { frameSrc, inMemoryRoutes, replaceRoute, routeParams } from "../route";
 type ViewMode = "wireframe" | "reference";
 
 function currentMode(): ViewMode {
-  return routeParams().get("mode") === "reference"
-    ? "reference"
-    : "wireframe";
+  return routeParams().get("mode") === "reference" ? "reference" : "wireframe";
 }
-
-const typeLabels = {
-  Screen: "Single screen",
-  Flow: "Multi-step flow",
-  Experience: "Interactive experience",
-} as const;
 
 function directoryHref() {
   const current = routeParams();
@@ -75,10 +56,7 @@ function wireframeHref(id: string) {
     const value = current.get(key);
     if (value) params.set(key, value);
   }
-  if (
-    import.meta.env.DEV &&
-    routeParams().get("tune") === "1"
-  ) {
+  if (import.meta.env.DEV && routeParams().get("tune") === "1") {
     params.set("tune", "1");
   }
   return frameSrc(params);
@@ -125,7 +103,6 @@ function OriginalReference({ asset }: { asset: ReferenceAsset }) {
             preload="metadata"
             poster={asset.poster ? referenceAssetUrl(asset.poster) : undefined}
             aria-label={asset.title}
-            aria-describedby={`reference-description-${asset.id}`}
             onError={() => setFailed(true)}
           >
             <source src={src} type="video/mp4" />
@@ -142,22 +119,14 @@ function OriginalReference({ asset }: { asset: ReferenceAsset }) {
         )}
       </div>
       <figcaption className="experiment-reference-caption">
-        <div>
-          <p className="text-sm font-medium">
-            {asset.title}
-            {asset.duration && (
-              <span className="ml-2 font-normal text-muted-foreground">
-                {asset.duration} · Silent recording
-              </span>
-            )}
-          </p>
-          <p
-            id={`reference-description-${asset.id}`}
-            className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground"
-          >
-            {asset.description}
-          </p>
-        </div>
+        <p className="text-sm font-medium">
+          {asset.title}
+          {asset.duration && (
+            <span className="ml-2 font-normal text-muted-foreground">
+              {asset.duration}
+            </span>
+          )}
+        </p>
         <a
           className="experiment-file-link"
           href={src}
@@ -183,10 +152,7 @@ export function ExperimentWorkspace({
   );
   const references = experimentReferences[experiment.id] ?? [];
   const [assetId, setAssetId] = useState(
-    () =>
-      routeParams().get("reference") ??
-      references[0]?.id ??
-      "",
+    () => routeParams().get("reference") ?? references[0]?.id ?? "",
   );
   const [restart, setRestart] = useState(0);
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -239,7 +205,6 @@ export function ExperimentWorkspace({
     replaceRoute(params);
   }
 
-  const GoalIcon = goalIcons[experiment.growth.primary];
   return (
     <Tabs
       value={mode}
@@ -248,48 +213,73 @@ export function ExperimentWorkspace({
       asChild
     >
       <main id="main-content" className="experiment-workspace">
-        <PageHeading
-          breadcrumb={
-            <Breadcrumb
-              items={[
-                { label: "Growth patterns", href: directoryHref() },
-                {
-                  label: experiment.sourceName,
-                  href: `?${new URLSearchParams({ view: "experiments", source: experiment.sourceName })}`,
-                },
-                { label: experiment.title },
-              ]}
-            />
-          }
-          title={experiment.title}
-          description={experiment.summary}
-          meta={
-            <>
-              <span className="growth-scope inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-xs font-medium leading-4 text-secondary-foreground">
-                <GoalIcon className="size-3.5" aria-hidden="true" />
-                {growthCategoryById[experiment.growth.primary].name}
-              </span>
-              <span>{experiment.sourceName}</span>
-              <span>{typeLabels[experiment.type]}</span>
-              <span>
-                Added{" "}
-                <time dateTime={experiment.addedAt}>
-                  {formatAdded(experiment.addedAt)}
-                </time>
-              </span>
-            </>
-          }
-          tabs={
-            <TabsList aria-label="Pattern view" className="flex border-b-0">
-              <TabsTrigger value="wireframe">
-                <PanelsTopLeft aria-hidden="true" /> Wireframe
-              </TabsTrigger>
-              <TabsTrigger value="reference">
-                <Image aria-hidden="true" /> Original reference
-              </TabsTrigger>
-            </TabsList>
-          }
-        />
+        <BackLink href={directoryHref()} label="All patterns" />
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-foreground">
+          {experiment.title}
+        </h1>
+        <p className="mt-2 max-w-3xl text-base leading-7 text-muted-foreground">
+          {experiment.summary}
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center rounded-full border border-border-strong px-2.5 py-0.5 text-xs font-medium leading-5 text-foreground">
+            {experiment.sourceName}
+          </span>
+          <GoalBadge goal={experiment.growth.primary} />
+        </div>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <TabsList aria-label="Pattern view">
+            <TabsTrigger value="wireframe">Wireframe</TabsTrigger>
+            <TabsTrigger value="reference">Original reference</TabsTrigger>
+          </TabsList>
+          {mode === "wireframe" && (
+            <div className="ml-auto flex flex-wrap items-center gap-1">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setGuideActive(false);
+                  setGrowthCount(0);
+                  setRestart((value) => value + 1);
+                }}
+              >
+                <RotateCcw aria-hidden="true" /> Restart
+              </Button>
+              {inMemoryRoutes ? (
+                // Hosts that own the address cannot open a new tab here.
+                document.fullscreenEnabled && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="experiment-fullscreen"
+                    onClick={() =>
+                      void frameRef.current
+                        ?.requestFullscreen()
+                        .catch(() => undefined)
+                    }
+                  >
+                    <Maximize2 aria-hidden="true" /> Full screen
+                    <span className="sr-only"> wireframe</span>
+                  </Button>
+                )
+              ) : (
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="sm"
+                  className="experiment-fullscreen"
+                >
+                  <a href={frameHref} target="_blank" rel="noreferrer">
+                    <Maximize2 aria-hidden="true" /> Full screen
+                    <span className="sr-only">
+                      {" "}
+                      wireframe (opens in a new tab)
+                    </span>
+                  </a>
+                </Button>
+              )}
+            </div>
+          )}
+        </div>
         <div className="experiment-workspace-body">
           <TabsContent
             value="wireframe"
@@ -306,50 +296,6 @@ export function ExperimentWorkspace({
                     <span className="growth-guide-status" role="status">
                       Guide is on
                     </span>
-                  )}
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      setGuideActive(false);
-                      setGrowthCount(0);
-                      setRestart((value) => value + 1);
-                    }}
-                  >
-                    <RotateCcw aria-hidden="true" /> Restart
-                  </Button>
-                  {inMemoryRoutes ? (
-                    // Hosts that own the address cannot open a new tab here.
-                    document.fullscreenEnabled && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="experiment-fullscreen"
-                        onClick={() =>
-                          void frameRef.current
-                            ?.requestFullscreen()
-                            .catch(() => undefined)
-                        }
-                      >
-                        <Maximize2 aria-hidden="true" /> Full screen
-                        <span className="sr-only"> wireframe</span>
-                      </Button>
-                    )
-                  ) : (
-                    <Button
-                      asChild
-                      variant="ghost"
-                      size="sm"
-                      className="experiment-fullscreen"
-                    >
-                      <a href={frameHref} target="_blank" rel="noreferrer">
-                        <Maximize2 aria-hidden="true" /> Full screen
-                        <span className="sr-only">
-                          {" "}
-                          wireframe (opens in a new tab)
-                        </span>
-                      </a>
-                    </Button>
                   )}
                   <Button
                     ref={guideButtonRef}
@@ -419,62 +365,10 @@ export function ExperimentWorkspace({
               )
             ) : (
               <div className="experiment-reference-empty">
-                <h2 className="text-lg font-semibold">
-                  Reference not available
-                </h2>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  This experiment has no original file attached yet.
-                </p>
+                <h2 className="text-lg font-semibold">No original file yet</h2>
               </div>
             )}
           </TabsContent>
-          <details className="experiment-detail-card group/detail" open>
-            <summary>
-              Design intent
-              <ChevronDown aria-hidden="true" />
-            </summary>
-            <DesignIntent
-              intent={experiment.growth}
-              name={experiment.title}
-              className="max-w-4xl px-5 pb-5"
-            />
-          </details>
-          {(experiment.observations.length > 0 ||
-            experiment.assumptions.length > 0) && (
-            <details className="experiment-detail-card group/detail">
-              <summary>
-                About this wireframe
-                <ChevronDown aria-hidden="true" />
-              </summary>
-              <dl className="max-w-4xl space-y-4 px-5 pb-5 text-sm leading-6">
-                {[
-                  [
-                    "What the original shows",
-                    experiment.observations.join(" "),
-                  ],
-                  ["Wireframe limits", experiment.assumptions.join(" ")],
-                ]
-                  .filter(([, value]) => value)
-                  .map(([label, value]) => (
-                    <div key={label}>
-                      <dt className="font-medium">{label}</dt>
-                      <dd className="mt-1 text-muted-foreground">{value}</dd>
-                    </div>
-                  ))}
-              </dl>
-              {import.meta.env.DEV && experiment.id.startsWith("el-") && (
-                <a
-                  className="mx-5 mb-5 inline-flex min-h-10 items-center text-sm text-link underline underline-offset-4"
-                  href={referenceAssetUrl(
-                    "__private-references/elevenlabs/elevenlabs-growth-patterns-evidence.zip",
-                  )}
-                  download
-                >
-                  Download original research and all 38 references
-                </a>
-              )}
-            </details>
-          )}
         </div>
       </main>
     </Tabs>

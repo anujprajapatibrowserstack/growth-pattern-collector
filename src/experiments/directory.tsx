@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Building2,
+  ArrowRight,
   CreditCard,
   LayoutGrid,
   MousePointerClick,
@@ -21,14 +21,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  cn,
 } from "../components/kit";
-import {
-  FilterTabs,
-  LeftRail,
-  PageHeading,
-  RailItem,
-  RailSection,
-} from "../components/bstack-shell";
 import { GrowthLegend } from "../components/growth-education";
 import {
   growthCategories,
@@ -62,16 +56,6 @@ const activeExperiments = experiments.filter(
 const sources = [
   ...new Set(activeExperiments.map((experiment) => experiment.sourceName)),
 ].sort();
-const addedDateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
-export function formatAdded(date: string) {
-  return addedDateFormat.format(new Date(date));
-}
-
 type Filters = {
   query: string;
   goal: GrowthCategoryId | "all";
@@ -165,10 +149,10 @@ const hasGoal = (experiment: Experiment, goal: GrowthCategoryId) =>
   experiment.growth.primary === goal ||
   experiment.growth.secondary.includes(goal);
 
-function GoalBadge({ goal }: { goal: GrowthCategoryId }) {
+export function GoalBadge({ goal }: { goal: GrowthCategoryId }) {
   const Icon = goalIcons[goal];
   return (
-    <span className="growth-scope inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-xs font-medium leading-4 text-secondary-foreground">
+    <span className="growth-scope inline-flex items-center gap-1.5 rounded-full border border-growth-border bg-secondary px-2.5 py-0.5 text-xs font-medium leading-5 text-secondary-foreground">
       <Icon className="size-3.5" aria-hidden="true" />
       {growthCategoryById[goal].shortName}
     </span>
@@ -187,39 +171,37 @@ function ExperimentCard({
       aria-labelledby={`${experiment.id}-title`}
       className="group relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-sm transition-shadow duration-[var(--motion-fast)] focus-within:shadow-md hover:border-border-strong hover:shadow-md motion-reduce:transition-none"
     >
-      <div className="experiment-thumbnail border-b border-border bg-surface-sunken p-4">
+      <div className="experiment-thumbnail border-b border-border bg-surface-deep px-[9%] py-[6%]">
         <div className="aspect-[12/7]">
           <ExperimentPreview kind={experiment.preview} />
         </div>
       </div>
-      <div className="flex flex-1 flex-col p-4">
-        <p className="text-xs font-medium text-muted-foreground">
-          {experiment.sourceName}
-          <span aria-hidden="true"> · </span>
-          {typeLabels[experiment.type]}
-        </p>
-        <h2
-          id={`${experiment.id}-title`}
-          className="mt-1 text-base font-semibold leading-6"
-        >
-          <a
-            href={experimentLink(experiment, filters)}
-            className="rounded-sm after:absolute after:inset-0 after:content-[''] group-hover:text-link focus-visible:outline-offset-4"
+      <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+        <div className="flex items-start gap-3">
+          <h2
+            id={`${experiment.id}-title`}
+            className="min-w-0 flex-1 text-xl font-semibold leading-7"
           >
-            {experiment.title}
-          </a>
-        </h2>
-        <p className="mt-1 text-sm leading-5 text-muted-foreground">
+            <a
+              href={experimentLink(experiment, filters)}
+              className="rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-offset-4"
+            >
+              {experiment.title}
+            </a>
+          </h2>
+          <ArrowRight
+            aria-hidden="true"
+            className="mt-1 size-5 shrink-0 text-muted-foreground transition-transform duration-[var(--motion-fast)] group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none"
+          />
+        </div>
+        <p className="text-sm leading-6 text-muted-foreground">
           {experiment.summary}
         </p>
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
-          <GoalBadge goal={experiment.growth.primary} />
-          <span className="ml-auto text-xs text-foreground-subtle">
-            Added{" "}
-            <time dateTime={experiment.addedAt}>
-              {formatAdded(experiment.addedAt)}
-            </time>
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+          <span className="inline-flex items-center rounded-full border border-border-strong px-2.5 py-0.5 text-xs font-medium leading-5 text-foreground">
+            {experiment.sourceName}
           </span>
+          <GoalBadge goal={experiment.growth.primary} />
         </div>
       </div>
     </article>
@@ -326,267 +308,238 @@ export function ExperimentDirectory() {
     filters.goal !== "all" ||
     filters.source !== "all",
   );
-  const latest = activeExperiments.reduce(
-    (date, experiment) =>
-      experiment.updatedAt > date ? experiment.updatedAt : date,
-    "",
-  );
+  const stageCards = [
+    {
+      id: "all" as const,
+      label: "All stages",
+      icon: LayoutGrid,
+      count: goalPool.length,
+    },
+    ...goalOptions.map((option) => ({ ...option, icon: goalIcons[option.id] })),
+  ];
 
   return (
-    <div className="flex min-h-[calc(100dvh-3.5rem)]">
-      <LeftRail label="Filter patterns">
-        <RailSection title="Growth goal">
-          <RailItem
-            icon={<LayoutGrid aria-hidden="true" />}
-            label="All goals"
-            count={goalPool.length}
-            active={filters.goal === "all"}
-            onSelect={() => update({ goal: "all" })}
-          />
-          {goalOptions.map(({ id, label, count }) => {
-            const Icon = goalIcons[id];
-            return (
-              <RailItem
-                key={id}
-                icon={<Icon aria-hidden="true" />}
-                label={label}
-                count={count}
-                active={filters.goal === id}
-                onSelect={() => update({ goal: id })}
-              />
-            );
-          })}
-        </RailSection>
-        <div className="mx-4 border-t border-border" />
-        <RailSection title="Company">
-          <RailItem
-            icon={<Building2 aria-hidden="true" />}
-            label="All companies"
-            count={sourcePool.length}
-            active={filters.source === "all"}
-            onSelect={() => update({ source: "all" })}
-          />
-          {sourceOptions.map(({ source, count }) => (
-            <RailItem
-              key={source}
-              icon={
+    <main
+      id="main-content"
+      className="mx-auto w-full max-w-[1200px] px-4 pb-16 pt-8 sm:px-6 lg:pt-12"
+    >
+      <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+        Growth patterns
+      </h1>
+      <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground">
+        How real products encourage sign-ups, upgrades, referrals and continued
+        use.
+      </p>
+
+      <form
+        role="search"
+        aria-label="Search patterns"
+        onSubmit={(event) => event.preventDefault()}
+        className="relative mt-8"
+      >
+        <label htmlFor="experiment-search" className="sr-only">
+          Search patterns
+        </label>
+        <Search
+          aria-hidden="true"
+          className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+        />
+        <Input
+          id="experiment-search"
+          ref={searchInput}
+          type="search"
+          value={filters.query}
+          maxLength={300}
+          autoComplete="off"
+          onChange={(event) =>
+            update({
+              query: event.target.value,
+              ...(event.target.value.trim()
+                ? filters.sort === "recent" && !filters.query.trim()
+                  ? { sort: "relevance" }
+                  : {}
+                : { sort: "recent" }),
+            })
+          }
+          placeholder="Search patterns, e.g. compare plans"
+          className="h-14 rounded-lg pl-12 pr-12 text-base [&::-webkit-search-cancel-button]:hidden"
+        />
+        {filters.query && (
+          <button
+            type="button"
+            aria-label="Clear search"
+            onClick={() => {
+              update({ query: "", sort: "recent" });
+              searchInput.current?.focus();
+            }}
+            className="absolute right-2.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground"
+          >
+            <X className="size-4" aria-hidden="true" />
+          </button>
+        )}
+      </form>
+
+      <div
+        role="group"
+        aria-label="Funnel stage"
+        className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7"
+      >
+        {stageCards.map(({ id, label, icon: Icon, count }) => {
+          const active = filters.goal === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => update({ goal: id })}
+              className={cn(
+                "flex min-h-24 flex-col items-center justify-center gap-2 rounded-lg border px-2 py-4 text-center shadow-sm transition-colors duration-[var(--motion-fast)] motion-reduce:transition-none",
+                active
+                  ? "border-primary bg-selected text-selected-foreground"
+                  : "border-border bg-card text-card-foreground hover:border-border-strong hover:bg-surface-sunken",
+              )}
+            >
+              <Icon className="size-6" aria-hidden="true" />
+              <span className="text-sm font-semibold">
+                {label}
                 <span
-                  aria-hidden="true"
-                  className="grid size-[18px] place-items-center rounded-sm bg-secondary text-[10px] font-semibold text-secondary-foreground"
+                  className={cn(
+                    "ml-1.5 font-normal tabular-nums",
+                    active
+                      ? "text-selected-foreground"
+                      : "text-muted-foreground",
+                  )}
                 >
-                  {source.slice(0, 1)}
+                  {count}
                 </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:w-[calc(4/7*100%-0.375rem)]">
+        <div>
+          <label
+            htmlFor="experiment-company"
+            className="mb-1.5 block text-sm font-medium text-foreground"
+          >
+            Company
+          </label>
+          <Select
+            value={filters.source}
+            onValueChange={(source) => update({ source })}
+          >
+            <SelectTrigger id="experiment-company">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All companies</SelectItem>
+              {sourceOptions.map(({ source, count }) => (
+                <SelectItem key={source} value={source}>
+                  {source} ({count})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div>
+          <label
+            htmlFor="experiment-format"
+            className="mb-1.5 block text-sm font-medium text-foreground"
+          >
+            Format
+          </label>
+          <Select
+            value={filters.type}
+            onValueChange={(type) => update({ type: type as Filters["type"] })}
+          >
+            <SelectTrigger id="experiment-format">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All formats</SelectItem>
+              {types.map((type) => (
+                <SelectItem key={type} value={type}>
+                  {typeLabels[type]} (
+                  {
+                    typePool.filter((experiment) => experiment.type === type)
+                      .length
+                  }
+                  )
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <p role="status" className="text-sm text-muted-foreground">
+          {results.length} {results.length === 1 ? "pattern" : "patterns"}
+        </p>
+        {filtered && (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setFilters(defaults)}
+          >
+            <X aria-hidden="true" />
+            Clear all
+          </Button>
+        )}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:ml-auto">
+          <GrowthLegend />
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <label htmlFor="experiment-sort">Sort</label>
+            <Select
+              value={filters.sort}
+              onValueChange={(sort) =>
+                update({ sort: sort as Filters["sort"] })
               }
-              label={source}
-              count={count}
-              active={filters.source === source}
-              onSelect={() => update({ source })}
+            >
+              <SelectTrigger id="experiment-sort" className="w-auto">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent align="end">
+                {filters.query.trim() && (
+                  <SelectItem value="relevance">Best match</SelectItem>
+                )}
+                <SelectItem value="recent">Recently updated</SelectItem>
+                <SelectItem value="title">Name A–Z</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+      </div>
+
+      {results.length ? (
+        <div className="mt-4 grid items-stretch gap-6 md:grid-cols-2">
+          {results.map((experiment) => (
+            <ExperimentCard
+              key={experiment.id}
+              experiment={experiment}
+              filters={filters}
             />
           ))}
-        </RailSection>
-      </LeftRail>
-
-      <main id="main-content" className="min-w-0 flex-1">
-        <PageHeading
-          title="Growth patterns"
-          description="Interactive wireframes of how real products encourage sign-ups, upgrades, referrals and continued use. Amber marks the growth pattern; the rest is product context."
-          meta={
-            <>
-              <span>{activeExperiments.length} patterns</span>
-              <span>{sources.length} companies</span>
-              <span>
-                Updated <time dateTime={latest}>{formatAdded(latest)}</time>
-              </span>
-            </>
-          }
-          tabs={
-            <FilterTabs
-              label="Format"
-              value={filters.type}
-              onChange={(type) => update({ type })}
-              options={[
-                {
-                  value: "all" as const,
-                  label: "All formats",
-                  count: typePool.length,
-                },
-                ...types.map((type) => ({
-                  value: type,
-                  label: typeLabels[type],
-                  count: typePool.filter(
-                    (experiment) => experiment.type === type,
-                  ).length,
-                })),
-              ]}
-            />
-          }
-        />
-
-        <div className="px-4 py-5 sm:px-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <form
-              role="search"
-              aria-label="Search patterns"
-              onSubmit={(event) => event.preventDefault()}
-              className="relative w-full sm:w-80"
-            >
-              <label htmlFor="experiment-search" className="sr-only">
-                Search patterns
-              </label>
-              <Search
-                aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-              />
-              <Input
-                id="experiment-search"
-                ref={searchInput}
-                type="search"
-                value={filters.query}
-                maxLength={300}
-                autoComplete="off"
-                onChange={(event) =>
-                  update({
-                    query: event.target.value,
-                    ...(event.target.value.trim()
-                      ? filters.sort === "recent" && !filters.query.trim()
-                        ? { sort: "relevance" }
-                        : {}
-                      : { sort: "recent" }),
-                  })
-                }
-                placeholder="Search by company, feature or goal"
-                className="pl-9 pr-9 [&::-webkit-search-cancel-button]:hidden"
-              />
-              {filters.query && (
-                <button
-                  type="button"
-                  aria-label="Clear search"
-                  onClick={() => {
-                    update({ query: "", sort: "recent" });
-                    searchInput.current?.focus();
-                  }}
-                  className="absolute right-1.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground"
-                >
-                  <X className="size-4" aria-hidden="true" />
-                </button>
-              )}
-            </form>
-
-            <div className="grid w-full grid-cols-2 gap-3 sm:w-auto lg:hidden">
-              <Select
-                value={filters.goal}
-                onValueChange={(goal) =>
-                  update({ goal: goal as Filters["goal"] })
-                }
-              >
-                <SelectTrigger aria-label="Growth goal" className="sm:w-44">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All goals</SelectItem>
-                  {goalOptions.map(({ id, label, count }) => (
-                    <SelectItem key={id} value={id}>
-                      {label} ({count})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Select
-                value={filters.source}
-                onValueChange={(source) => update({ source })}
-              >
-                <SelectTrigger aria-label="Company" className="sm:w-44">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All companies</SelectItem>
-                  {sourceOptions.map(({ source, count }) => (
-                    <SelectItem key={source} value={source}>
-                      {source} ({count})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <p role="status" className="text-sm text-muted-foreground">
-              {results.length} {results.length === 1 ? "pattern" : "patterns"}
-              {filters.query.trim() && " matching your search"}
-            </p>
-            {filtered && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setFilters(defaults)}
-              >
-                <X aria-hidden="true" />
-                Clear all
-              </Button>
-            )}
-
-            <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 sm:ml-auto sm:w-auto">
-              <GrowthLegend />
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <label htmlFor="experiment-sort">Sort</label>
-                <Select
-                  value={filters.sort}
-                  onValueChange={(sort) =>
-                    update({ sort: sort as Filters["sort"] })
-                  }
-                >
-                  <SelectTrigger id="experiment-sort" className="w-auto">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent align="end">
-                    {filters.query.trim() && (
-                      <SelectItem value="relevance">Best match</SelectItem>
-                    )}
-                    <SelectItem value="recent">Recently updated</SelectItem>
-                    <SelectItem value="title">Name A–Z</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-          </div>
-
-          {results.length ? (
-            <div className="mt-5 grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {results.map((experiment) => (
-                <ExperimentCard
-                  key={experiment.id}
-                  experiment={experiment}
-                  filters={filters}
-                />
-              ))}
-            </div>
-          ) : (
-            <section
-              className="mt-5 rounded-lg border border-dashed border-border-strong bg-card px-5 py-14 text-center"
-              aria-labelledby="no-results-title"
-            >
-              <Search
-                aria-hidden="true"
-                className="mx-auto mb-3 size-6 text-muted-foreground"
-              />
-              <h2 id="no-results-title" className="text-base font-semibold">
-                {filters.query.trim()
-                  ? `No patterns match “${filters.query.trim()}”`
-                  : "No patterns match these filters"}
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Try another search, or clear the filters to see every pattern.
-              </p>
-              <Button
-                className="mt-4"
-                variant="outline"
-                onClick={() => setFilters(defaults)}
-              >
-                Clear search and filters
-              </Button>
-            </section>
-          )}
         </div>
-      </main>
-    </div>
+      ) : (
+        <section
+          className="mt-4 rounded-lg border border-dashed border-border-strong bg-card px-5 py-14 text-center"
+          aria-labelledby="no-results-title"
+        >
+          <h2 id="no-results-title" className="text-base font-semibold">
+            No patterns match
+          </h2>
+          <Button
+            className="mt-4"
+            variant="outline"
+            onClick={() => setFilters(defaults)}
+          >
+            Clear search and filters
+          </Button>
+        </section>
+      )}
+    </main>
   );
 }

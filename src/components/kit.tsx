@@ -128,7 +128,7 @@ export const Input = React.forwardRef<
     ref={ref}
     type={type}
     className={cn(
-      "flex h-control-default w-full min-w-0 rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm placeholder:text-foreground-subtle file:mr-3 file:border-0 file:bg-transparent file:text-sm file:text-foreground aria-invalid:border-destructive-text",
+      "flex h-control-default w-full min-w-0 rounded-md border border-input bg-field px-3 py-2 text-sm text-foreground shadow-sm placeholder:text-foreground-subtle file:mr-3 file:border-0 file:bg-transparent file:text-sm file:text-foreground aria-invalid:border-destructive-text",
       focus,
       disabled,
       className,
@@ -145,7 +145,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      "flex min-h-24 w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-sm text-foreground placeholder:text-foreground-subtle aria-invalid:border-destructive-text",
+      "flex min-h-24 w-full rounded-md border border-input bg-field px-3 py-2 text-sm shadow-sm text-foreground placeholder:text-foreground-subtle aria-invalid:border-destructive-text",
       focus,
       disabled,
       className,
@@ -291,7 +291,7 @@ export const Checkbox = React.forwardRef<
   <CheckboxPrimitive.Root
     ref={ref}
     className={cn(
-      "peer group relative flex size-4 shrink-0 items-center justify-center rounded-sm border border-input bg-card after:absolute after:-inset-1 aria-invalid:border-destructive-text data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
+      "peer group relative flex size-4 shrink-0 items-center justify-center rounded-sm border border-input bg-field after:absolute after:-inset-1 aria-invalid:border-destructive-text data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
       focus,
       disabled,
       className,
@@ -398,7 +398,7 @@ export const RadioGroupItem = React.forwardRef<
   <RadioGroupPrimitive.Item
     ref={ref}
     className={cn(
-      "relative size-4 shrink-0 rounded-full border border-input bg-card text-primary after:absolute after:-inset-1 aria-invalid:border-destructive-text data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
+      "relative size-4 shrink-0 rounded-full border border-input bg-field text-primary after:absolute after:-inset-1 aria-invalid:border-destructive-text data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
       focus,
       disabled,
       className,
@@ -420,7 +420,7 @@ export const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex h-auto items-center gap-6 border-b border-border text-muted-foreground",
+      "inline-flex h-auto min-h-control-default items-center gap-1 rounded-md border border-border bg-surface-sunken p-1 text-muted-foreground",
       className,
     )}
     {...props}
@@ -434,7 +434,7 @@ export const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "-mb-px inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 border-transparent px-1 text-sm font-medium hover:border-border-strong hover:text-foreground data-[state=active]:border-primary data-[state=active]:text-link [&_svg]:size-4",
+      "inline-flex h-control-compact items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-transparent px-3 text-sm font-medium hover:bg-secondary hover:text-foreground data-[state=active]:border-input data-[state=active]:bg-selected data-[state=active]:text-selected-foreground [&_svg]:size-4",
       focus,
       disabled,
       className,
@@ -717,7 +717,7 @@ export const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-control-default w-full items-center justify-between gap-2 rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm aria-invalid:border-destructive-text data-[placeholder]:text-foreground-subtle [&>span]:truncate",
+      "flex h-control-default w-full items-center justify-between gap-2 rounded-md border border-input bg-field px-3 py-2 text-sm text-foreground shadow-sm aria-invalid:border-destructive-text data-[placeholder]:text-foreground-subtle [&>span]:truncate",
       focus,
       disabled,
       className,

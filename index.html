@@ -10,10 +10,19 @@
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Growth Patterns — BrowserStack</title>
+    <script>
+      // Pick the theme before the first paint; src/theme.ts takes over.
+      try {
+        var t = localStorage.getItem("growth-patterns-theme");
+        if (t !== "light" && t !== "dark")
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <!-- Read by Claude's artifact viewer (see npm run build:claude). -->
     <meta
       name="claude:search"
-      content="A growth patterns library styled as a BrowserStack DesignStack internal tool. It is a filterable index of interactive wireframes showing how software products encourage sign-ups, upgrades, referrals and continued use. Filter by growth goal, company and format, open a pattern to try its wireframe with a step-by-step Guide me walkthrough, and compare it with the original reference."
+      content="A growth patterns library styled as a BrowserStack DesignStack internal tool. It is a filterable index of interactive wireframes showing how software products encourage sign-ups, upgrades, referrals and continued use. Filter by funnel stage, company and format, open a pattern to try its wireframe with a step-by-step Guide me walkthrough, and compare it with the original screenshot or recording. Light and dark themes."
     />
   </head>
   <body>

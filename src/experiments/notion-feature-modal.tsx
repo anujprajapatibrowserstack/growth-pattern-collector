@@ -248,7 +248,7 @@ export function NotionFeatureModal({
                   id: "notion-feature-handoff",
                   title: "Try the feature",
                   description:
-                    "Try for free invites people to explore the feature themselves. This preview stops before the real setup.",
+                    "Try for free invites people to explore the feature themselves.",
                   order: 3,
                 })}
               >

@@ -969,7 +969,7 @@ function Checkout({
             Confirm upgrade
           </Button>
           <p className="cf-prototype-boundary">
-            Reference boundary. Payment is disabled in this wireframe.
+            Payment is turned off in this example.
           </p>
         </section>
         <aside className="cf-order" aria-label="Order summary">

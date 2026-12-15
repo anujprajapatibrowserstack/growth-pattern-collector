@@ -188,9 +188,7 @@ function InspirationGallery() {
                     onClick={() =>
                       name === "Film trailer"
                         ? setProject(true)
-                        : setNotice(
-                            `The ${name.toLowerCase()} entry was visible. Only the Film trailer example was opened in the reference.`,
-                          )
+                        : setNotice(`Only the Film trailer example opens here.`)
                     }
                   >
                     <Media
@@ -290,12 +288,7 @@ function StudioAgent() {
           setSubmitted(true);
         }}
       >
-        {submitted && (
-          <Note>
-            Prompt prepared. Agent execution and its response were not observed;
-            this prototype does not run a task or spend credits.
-          </Note>
-        )}
+        {submitted && <Note>Prompt ready. Nothing runs in this example.</Note>}
         <div className="rounded-md border border-input bg-surface-sunken p-2">
           <Label className="sr-only" htmlFor="studio-prompt">
             Describe what you want to create
@@ -365,11 +358,7 @@ function StudioEditor({
           <Button
             size="sm"
             variant="secondary"
-            onClick={() =>
-              setNotice(
-                "Export options were inspected, but no export was performed. This prototype keeps the sample in the editor.",
-              )
-            }
+            onClick={() => setNotice("Nothing is exported in this example.")}
           >
             Export
           </Button>
@@ -549,7 +538,7 @@ function SharingDialog({
           />
           {query && (
             <p className="mt-2 text-sm text-muted-foreground">
-              No workspace directory is connected in this prototype.
+              No results in this example.
             </p>
           )}
         </div>
@@ -831,11 +820,7 @@ function DubbingIntro() {
         {source === "upload" ? (
           <button
             type="button"
-            onClick={() =>
-              setNotice(
-                "A source upload is the next step. This prototype does not upload or process a file.",
-              )
-            }
+            onClick={() => setNotice("Uploading isn’t part of this example.")}
             className={cn(
               "flex min-h-40 w-full flex-col items-center justify-center gap-3 rounded-md border border-dashed border-input bg-surface-sunken p-5",
               focus,
@@ -854,11 +839,7 @@ function DubbingIntro() {
               placeholder="https://"
             />
             <Button
-              onClick={() =>
-                setNotice(
-                  "Source URL entered locally. No media is fetched and no dubbing is generated.",
-                )
-              }
+              onClick={() => setNotice("Nothing is dubbed in this example.")}
               disabled={!url.trim()}
             >
               Continue
@@ -931,12 +912,7 @@ function DubbingIntro() {
                   {text}
                 </p>
               ))}
-              {sample && (
-                <Note>
-                  The sample action was visible, but the samples were not played
-                  or captured. Audio playback is unavailable in this wireframe.
-                </Note>
-              )}
+              {sample && <Note>Samples don’t play in this example.</Note>}
             </div>
             <div
               {...growthTarget({
@@ -1176,9 +1152,7 @@ function AudiobookPaths() {
                         )}
                         onClick={() => {
                           setSampleFile(true);
-                          setNotice(
-                            "A sample manuscript is selected locally for this wireframe. No file is uploaded.",
-                          );
+                          setNotice("Sample manuscript selected.");
                         }}
                       >
                         <Upload aria-hidden="true" className="size-5" />
@@ -1305,9 +1279,7 @@ function AudiobookPaths() {
                       <button
                         onClick={() => {
                           setSampleFile(true);
-                          setNotice(
-                            "A sample document is selected locally. No document is uploaded or published.",
-                          );
+                          setNotice("Sample document selected.");
                         }}
                         className={cn(
                           "flex min-h-36 w-full flex-col items-center justify-center gap-2 rounded-md border border-input bg-surface-sunken p-4 text-sm",
@@ -1335,7 +1307,7 @@ function AudiobookPaths() {
                           onChange={(e) => setUrl(e.target.value)}
                         />
                         <p className="text-xs leading-5 text-muted-foreground">
-                          This local preview does not fetch the URL.
+                          The URL isn’t fetched in this example.
                         </p>
                       </div>
                     )}
@@ -1376,8 +1348,8 @@ function AudiobookPaths() {
                     onClick={() =>
                       setNotice(
                         route === "create"
-                          ? "Upload is the last inspected step. Formatting, voice selection and pronunciation setup were not observed; no audiobook is generated."
-                          : "The setup action is demonstrated. Book preview and publishing were not observed; no book is created or published.",
+                          ? "Nothing is generated in this example."
+                          : "Nothing is published in this example.",
                       )
                     }
                   >

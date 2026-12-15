@@ -1,4 +1,4 @@
-/* DesignStack scope boundaries: amber growth, neutral product context.
+/* Scope boundaries: growth yellow for the studied pattern, neutral product context.
  * Palette boundaries only. Components own explicit surface/foreground pairs.
  * Do not paint backgrounds here: transparent controls and SVG groups cannot
  * safely infer a surface. Source colours live in tokens.json.
@@ -20,6 +20,7 @@
   --context-popover-foreground: var(--popover-foreground);
   --context-muted: var(--muted);
   --context-surface-raised: var(--surface-raised);
+  --context-field: var(--field);
   --context-inverse: var(--inverse);
   --context-inverse-foreground: var(--inverse-foreground);
   --context-inverse-muted-foreground: var(--inverse-muted-foreground);
@@ -80,6 +81,7 @@
   --popover-foreground: var(--growth-popover-foreground);
   --muted: var(--growth-muted);
   --surface-raised: var(--growth-surface-raised);
+  --field: var(--growth-field);
   --inverse: var(--growth-inverse);
   --inverse-foreground: var(--growth-inverse-foreground);
   --inverse-muted-foreground: var(--growth-inverse-muted-foreground);
@@ -131,6 +133,7 @@
   --popover-foreground: var(--context-popover-foreground);
   --muted: var(--context-muted);
   --surface-raised: var(--context-surface-raised);
+  --field: var(--context-field);
   --inverse: var(--context-inverse);
   --inverse-foreground: var(--context-inverse-foreground);
   --inverse-muted-foreground: var(--context-inverse-muted-foreground);
@@ -193,6 +196,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-muted: var(--muted);
   --color-surface-raised: var(--surface-raised);
+  --color-field: var(--field);
   --color-inverse: var(--inverse);
   --color-inverse-foreground: var(--inverse-foreground);
   --color-inverse-muted-foreground: var(--inverse-muted-foreground);
@@ -251,4 +255,14 @@
   :where(.growth-context) {
     color-scheme: light;
   }
+}
+
+/* The product context follows the page theme; growth components stay light. */
+:root[data-theme="dark"] .growth-context {
+  color-scheme: dark;
+}
+
+.growth-scope ::selection {
+  background: var(--growth-surface-deep);
+  color: var(--growth-foreground);
 }

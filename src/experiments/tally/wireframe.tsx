@@ -264,7 +264,7 @@ function Plans({
                     onBoundary({
                       title: `Upgrade to ${name}`,
                       description:
-                        "The source checkout was not inspected. This local preview stops before payment or a subscription change.",
+                        "Checkout isn’t part of this example. Nothing is charged.",
                     })
                   }
                 >
@@ -311,8 +311,7 @@ function Plans({
             onClick={() =>
               onBoundary({
                 title: "Fair Use Policy",
-                description:
-                  "The policy destination was not inspected. This preview keeps you in the local wireframe.",
+                description: "Not part of this example.",
               })
             }
           >
@@ -335,8 +334,7 @@ function Referral({
   const boundary = (title: string) =>
     onBoundary({
       title,
-      description:
-        "This action was not followed in the source. The local preview stops before sharing, copying a referral link, or changing payment details.",
+      description: "Not part of this example. Nothing is shared or changed.",
     });
   return (
     <>
@@ -599,8 +597,7 @@ function Announcement({
                 onClick={() =>
                   onBoundary({
                     title: "Leave a quick review",
-                    description:
-                      "The source link leads to a G2 review page. That page and review submission were not inspected; this local preview stops here.",
+                    description: "In Tally this opens a G2 review page.",
                   })
                 }
               >
@@ -630,8 +627,7 @@ function Announcement({
               onClick={() =>
                 onBoundary({
                   title: "Join our next office hours",
-                  description:
-                    "The source link leads to Tally’s events on Luma. Event details and registration were not inspected; this local preview stops here.",
+                  description: "In Tally this opens its events page on Luma.",
                 })
               }
             >
@@ -757,8 +753,7 @@ export function TallyWireframe({
   const unobserved = (label: string) =>
     setBoundary({
       title: label,
-      description:
-        "This destination was not inspected. The local wireframe preserves the visible control and stops here.",
+      description: "Not part of this example.",
     });
   const nav = (
     label: string,
@@ -1001,7 +996,7 @@ export function TallyWireframe({
                       setBoundary({
                         title: "Learn about custom domains",
                         description:
-                          "The source links to Tally’s custom-domain help page. That guide was not inspected; this local preview stops here.",
+                          "In Tally this opens the custom-domain guide.",
                       })
                     }
                   >

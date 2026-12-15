@@ -1,12 +1,16 @@
-/* Pattern detail page on the DesignStack shell: white page heading, gray-50
- * body, wireframe and notes in white shadow-sm cards. */
+/* Pattern page: back link, heading, view toggle, then the wireframe or the
+ * original reference in a shadow-sm card. */
 .experiment-workspace {
   min-width: 0;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
 }
 .experiment-workspace-body {
   display: grid;
   gap: 16px;
-  padding: 20px 24px 48px;
+  margin-top: 16px;
 }
 .experiment-frame-card {
   overflow: hidden;
@@ -19,41 +23,6 @@
   margin: 0;
   padding: 8px 12px 8px 16px;
   border-bottom: 1px solid var(--border);
-}
-.experiment-detail-card {
-  border: 1px solid var(--border);
-  border-radius: var(--corner-lg);
-  background: var(--card);
-  box-shadow: var(--shadow-sm);
-}
-.experiment-detail-card > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 52px;
-  padding: 0 20px;
-  font-size: 14px;
-  font-weight: 600;
-  list-style: none;
-  border-radius: var(--corner-lg);
-}
-.experiment-detail-card > summary::-webkit-details-marker {
-  display: none;
-}
-.experiment-detail-card > summary svg {
-  width: 16px;
-  height: 16px;
-  color: var(--muted-foreground);
-  transition: transform var(--motion-fast) var(--motion-ease);
-}
-.experiment-detail-card[open] > summary svg {
-  transform: rotate(180deg);
-}
-.experiment-detail-card[open] > summary {
-  border-bottom: 1px solid var(--border-subtle);
-  margin-bottom: 16px;
-  border-radius: var(--corner-lg) var(--corner-lg) 0 0;
 }
 .experiment-view-panel {
   margin: 0;
@@ -155,7 +124,7 @@
   text-align: center;
 }
 @media (max-width: 640px) {
-  .experiment-workspace-body {
+  .experiment-workspace {
     padding: 16px 16px 40px;
   }
   .experiment-wireframe {

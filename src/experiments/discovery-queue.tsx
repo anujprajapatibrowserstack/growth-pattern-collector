@@ -192,7 +192,7 @@ export function DiscoveryQueue() {
                     ))}
                   </div>
                   <p className="mt-6 text-sm text-muted-foreground">
-                    Sample rewards for this wireframe.
+                    Sample rewards.
                   </p>
                 </>
               ) : collection === "wishlist" || collection === "ignored" ? (
@@ -217,8 +217,8 @@ export function DiscoveryQueue() {
               ) : (
                 <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
                   {collection === "store"
-                    ? "Store page placeholder. This experiment focuses on browsing the queue and reaching its reward screen."
-                    : "Explore games, save favourites to your wishlist, or ignore titles that don’t interest you. Advance through the queue to reach the summary. Games, video playback, rewards, and statistics are local demonstration content."}
+                    ? "Store page placeholder."
+                    : "Explore games, save favourites to your wishlist, or ignore titles that don’t interest you. Go through the queue to reach the summary."}
                 </p>
               )}
             </section>

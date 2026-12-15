@@ -1,6 +1,6 @@
 # Growth education
 
-Yellow — DesignStack's amber `attention` ramp — identifies the growth intervention being studied. Neutral DesignStack gray retains the product environment that makes its placement and timing understandable. This is the library's analytical annotation, not a claim about the source product's visual design or measured performance.
+Yellow — the library's lemon `yellow` ramp — identifies the growth intervention being studied. Neutral DesignStack gray retains the product environment that makes its placement and timing understandable. This is the library's analytical annotation, not a claim about the source product's visual design or measured performance.
 
 **Guide me is the only growth explanation interface.** The 4 October 2026 simplification removes the separate `?` buttons, growth tooltips, and pinned help popovers. Keep explanations in the shared Driver.js walkthrough, with the visible color key. Existing product controls and source copy remain intact.
 
@@ -10,7 +10,7 @@ Use shared monochromatic `--growth-*` tokens through `growth-scope`. Scope choos
 
 Color the complete visible group that contains the studied mechanism: the whole invitation or announcement modal, promotion card, recommendation panel, or offer banner. Include its header, tabs, controls, body, illustration, and footer so the user sees one coherent yellow chunk. Do not create a yellow rectangle around a paragraph inside a neutral card, or leave neutral strips within the same intervention. If one promotion card contains two related offers, color the whole card consistently in either study; Guide me can still point to the offer being explained. Keep separate product navigation, unrelated panels, and the surrounding page neutral. This container-based preference follows Anuj’s 7 October 2026 correction. It does not make every primary action or paid feature a growth intervention.
 
-Use the same scopes in index thumbnails. The BrowserStack shell, card surfaces, company/date text, and filter surroundings remain neutral. The index deliberately uses amber goal badges, following [Index design](index-design.md). Preserve panel proportions, context, and source density; annotation must not enlarge the focal component.
+Use the same scopes in index thumbnails. The BrowserStack shell, card surfaces, company/date text, and filter surroundings remain neutral. The index deliberately uses yellow goal badges, following [Index design](index-design.md). Preserve panel proportions, context, and source density; annotation must not enlarge the focal component.
 
 ## Write the guide at the mechanism
 
@@ -21,7 +21,7 @@ Write for someone seeing the pattern for the first time:
 - Use a plain heading of about 2–5 words: “Show the added benefits” or “Try now or save”.
 - Explain one visible design choice and why it can help someone act. Use one or two short sentences, usually 15–28 words; keep the body under 35 words.
 - Name the actual control or offer. Prefer “paid plan”, “next step”, “try”, and “invite” over “monetization”, “handoff”, “activation”, and “expansion boundary”.
-- Keep detailed classification, evidence limits, proposed metrics, and implementation notes in Design intent or the experiment record. A brief preview limit belongs in a tip only when it explains why the visible flow stops.
+- Keep detailed classification, evidence limits, proposed metrics, and implementation notes in the experiment record, not the interface. Do not add “this preview stops here / not inspected” commentary to tips or notices.
 - Describe the design's purpose without claiming measured success. Preserve original product offers, labels, instructions, and calls to action; these tips are a separate library layer.
 - Apply the same standard to starting screens, dialogs, and tips shown after an action. Do not repeat instructions already covered by the guide controls.
 

@@ -199,7 +199,7 @@ export function LinearWireframe() {
             {...guide(
               "linear-signup-options",
               "Choose how to join",
-              "After trying the demo, people can choose a familiar signup method. This preview stops before creating an account.",
+              "After trying the demo, people can sign up with a method they already use.",
               0,
             )}
           >
@@ -723,9 +723,8 @@ export function LinearWireframe() {
         >
           <DialogTitle>Signup preview</DialogTitle>
           <DialogDescription>
-            {signupMethod ? `Continue with ${signupMethod}` : "Signup"} is the
-            observed next step. This local wireframe does not connect to Linear
-            or create an account.
+            {signupMethod ? `Continue with ${signupMethod}` : "Signup"} would
+            open next. No account is created.
           </DialogDescription>
           <Button onClick={() => setSignupMethod(null)}>
             Back to signup options

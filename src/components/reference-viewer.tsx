@@ -21,10 +21,16 @@ type ViewableReference = ReferenceAsset & {
   height?: number;
 };
 
-/** Private account captures are served only by the local dev server; the
- * published library carries the public originals. */
+/** Private account captures ship only where the build includes them: all of
+ * them on the dev server, the local copies in the Claude build, none in the
+ * public build. */
 export function referenceIsAvailable(asset: ViewableReference) {
-  return !asset.private || import.meta.env.DEV;
+  if (!asset.private) return true;
+  const shown =
+    asset.kind === "video" && asset.poster ? asset.poster : asset.src;
+  return (
+    __PRIVATE_REFERENCES__ === null || __PRIVATE_REFERENCES__.includes(shown)
+  );
 }
 
 export function ReferencePreview({
@@ -47,7 +53,7 @@ export function ReferencePreview({
         <span className="text-sm">
           {failed
             ? "Reference unavailable"
-            : "Private capture, kept out of the published library"}
+            : "Original not included in this copy"}
         </span>
       </div>
     );
@@ -81,11 +87,7 @@ function ReferenceMedia({
     return (
       <div className="flex min-h-56 flex-col items-center justify-center gap-3 px-6 py-12 text-center">
         <ImageOff className="size-7 text-muted-foreground" aria-hidden="true" />
-        <p className="font-medium">Private capture</p>
-        <p className="max-w-md text-sm leading-6 text-muted-foreground">
-          This original comes from a signed-in account, so it stays out of the
-          published library. The wireframe and study notes are available here.
-        </p>
+        <p className="font-medium">Original not included in this copy</p>
       </div>
     );
   }
@@ -95,10 +97,7 @@ function ReferenceMedia({
         className="flex min-h-56 flex-col items-center justify-center gap-3 px-6 py-12 text-center"
         role="alert"
       >
-        <p className="font-medium">The reference couldn’t load</p>
-        <p className="max-w-md text-sm leading-6 text-muted-foreground">
-          Its description and study notes are still available.
-        </p>
+        <p className="font-medium">The original couldn’t load</p>
         <Button
           variant="outline"
           onClick={() => {

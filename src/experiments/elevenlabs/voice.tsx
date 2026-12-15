@@ -83,7 +83,7 @@ function Boundary({
   onDismiss?: () => void;
 }) {
   return (
-    <Alert title="End of the observed flow" className="text-left" role="status">
+    <Alert title="End of this example" className="text-left" role="status">
       <p>{children}</p>
       {onDismiss && (
         <Button
@@ -335,8 +335,7 @@ function CreationDialog({
               <DialogTitle className="text-xl">{title}</DialogTitle>
             </div>
             <DialogDescription className="sr-only">
-              Choose a voice creation method. This local wireframe stops before
-              generation, upload, or subscription.
+              Choose a voice creation method.
             </DialogDescription>
           </DialogHeader>
           {stage === "design" ? (
@@ -445,7 +444,7 @@ function CreationDialog({
                     size="sm"
                     onClick={() =>
                       setBoundary(
-                        "The Creator requirement and Subscribe action were observed. The subscription branch was not followed; no plan changes here.",
+                        "Subscribing isn’t part of this example. No plan changes.",
                       )
                     }
                   >
@@ -461,9 +460,7 @@ function CreationDialog({
                   description="Transform existing voices with text prompts to create new voices."
                   duration="Less than a minute"
                   onClick={() =>
-                    setBoundary(
-                      "Voice Remixing was visible in the chooser. Its next screen was not inspected.",
-                    )
+                    setBoundary("Voice Remixing isn’t part of this example.")
                   }
                 />
               </div>
@@ -482,9 +479,7 @@ function CreationDialog({
                 <button
                   type="button"
                   onClick={() =>
-                    setBoundary(
-                      "The voice library is surrounding product context. Its browsing interface is outside this premium-gate experiment.",
-                    )
+                    setBoundary("The voice library isn’t part of this example.")
                   }
                   className={cn(
                     "block w-full rounded-md border border-border bg-card p-5 text-card-foreground text-left transition-colors hover:bg-secondary",
@@ -602,9 +597,7 @@ function PromptDesign() {
             size="sm"
             className="h-8 px-0 underline underline-offset-4"
             onClick={() =>
-              setBoundary(
-                "Best practices was linked beside the prompt. The linked guidance was not inspected.",
-              )
+              setBoundary("Best practices isn’t part of this example.")
             }
           >
             Best practices <ArrowRight aria-hidden="true" />
@@ -665,11 +658,7 @@ function PromptDesign() {
           variant="outline"
           disabled={!prompt.trim()}
           className="growth-scope min-w-0 flex-1 basis-full justify-between bg-card focus-visible:outline-ring sm:basis-0"
-          onClick={() =>
-            setBoundary(
-              "Generation was not submitted. This wireframe stops before creating a voice or spending credits.",
-            )
-          }
+          onClick={() => setBoundary("Nothing is generated in this example.")}
         >
           <span>Generate voice</span>
           <Badge variant="outline" className="rounded-full px-1.5 text-xs">
@@ -679,11 +668,7 @@ function PromptDesign() {
         </Button>
         <Button
           variant="outline"
-          onClick={() =>
-            setBoundary(
-              "The Settings control was visible. Its contents were not inspected.",
-            )
-          }
+          onClick={() => setBoundary("Settings aren’t part of this example.")}
         >
           <Settings2 aria-hidden="true" />
           Settings
@@ -868,7 +853,7 @@ function CloneSetup({ onBack }: { onBack?: () => void }) {
                         className="h-auto whitespace-normal px-0 py-1"
                         onClick={() =>
                           setBoundary(
-                            "The upload target was inspected without adding a file. Use the local sample below to demonstrate the input requirement.",
+                            "Use the sample below instead of uploading a file.",
                           )
                         }
                       >
@@ -883,9 +868,7 @@ function CloneSetup({ onBack }: { onBack?: () => void }) {
                       <Button
                         variant="outline"
                         onClick={() =>
-                          setBoundary(
-                            "Recording was not inspected. This wireframe does not request microphone access.",
-                          )
+                          setBoundary("Recording isn’t part of this example.")
                         }
                       >
                         <Mic aria-hidden="true" />
@@ -920,7 +903,7 @@ function CloneSetup({ onBack }: { onBack?: () => void }) {
                     disabled={!sample}
                     onClick={() =>
                       setBoundary(
-                        "Voice Information and Finish up were listed as later steps, but their contents were not inspected. No clone has been created.",
+                        "The later steps aren’t part of this example. No voice is created.",
                       )
                     }
                   >
@@ -1149,7 +1132,7 @@ function VoiceDiscovery() {
                   className="mt-1 h-7 px-0 text-xs underline underline-offset-4"
                   onClick={() =>
                     setBoundary(
-                      "Add was available but was not activated during inspection. This wireframe does not add a voice to your account.",
+                      "Nothing is added to an account in this example.",
                     )
                   }
                 >
@@ -1180,8 +1163,7 @@ function VoiceDiscovery() {
             role="status"
             className="mt-4 rounded-md border border-border bg-surface-sunken p-3 text-xs leading-5"
           >
-            Preview selected: {preview}. Audio is represented by the play state;
-            no recording is included in this wireframe.
+            Preview selected: {preview}. Audio doesn’t play in this example.
           </p>
         )}
       </div>
@@ -1244,8 +1226,7 @@ function VoiceDiscovery() {
             role="status"
             className="mt-3 text-xs leading-5 text-muted-foreground"
           >
-            Showing the captured voices that match this use case. The source’s
-            collection contents and ranking were not inspected.
+            Showing voices that match this use case.
           </p>
         )}
       </div>
@@ -1350,9 +1331,7 @@ function EarningsChecklist() {
             variant="ghost"
             className="mt-4 h-auto w-full whitespace-normal px-1 py-2 text-xs underline underline-offset-4"
             onClick={() =>
-              setBoundary(
-                "The Voice Library Addendum was linked from onboarding. Its terms and later payout setup were not inspected.",
-              )
+              setBoundary("The addendum isn’t part of this example.")
             }
           >
             Voice Library Addendum to our Terms

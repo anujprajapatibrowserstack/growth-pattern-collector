@@ -2,13 +2,13 @@
 
 A library of interactive wireframes showing how real products encourage sign-ups, upgrades, referrals and continued use. It is built as a BrowserStack internal tool on **DesignStack**, BrowserStack's design system, and is focused on one page: the patterns index.
 
-**Amber marks the growth pattern; neutral gray is the product context around it.** Each pattern has a working wireframe, a **Guide me** walkthrough that explains the growth choices step by step, its original reference where one can be shown, and a structured Design intent record.
+**Yellow marks the growth pattern; neutral gray is the product context around it.** Each pattern has a working wireframe, a **Guide me** walkthrough that explains the growth choices step by step, and its original screenshot or recording where one can be shown. Light and dark themes are available from the top bar.
 
 ## What's in it
 
 - **34 patterns from 8 companies**: Cloudflare (4), ElevenLabs (16), Gamma (5), GitHub (1), Linear (1), Notion (1), Steam (1) and Tally (5).
-- **Index** (`?view=experiments`): DesignStack top navigation and left rail, filter by growth goal, company and format, keyword search, and sort. Filters live in the URL.
-- **Pattern page** (`?view=experiments&experiment=<id>`): breadcrumb, Wireframe / Original reference tabs, Guide me, full-screen mode, Design intent and notes.
+- **Index** (`?view=experiments`): large search, seven funnel-stage cards with counts, Company and Format filters, sort, and two columns of large pattern cards. Filters live in the URL.
+- **Pattern page** (`?view=experiments&experiment=<id>`): back link, Wireframe / Original reference tabs, Guide me, Restart and full-screen mode.
 
 There is no password, no component gallery and no semantic search service. Older `?view=kit` and `?view=guide` links open the index.
 
@@ -53,7 +53,7 @@ Paste a screenshot, video or link and follow [the reference workflow](docs/refer
 
 | Path                                       | Purpose                                                        |
 | ------------------------------------------ | -------------------------------------------------------------- |
-| `src/components/bstack-shell.tsx`          | BrowserStack top nav, left rail, breadcrumb, page heading      |
+| `src/components/bstack-shell.tsx`          | BrowserStack top nav, theme toggle, back link                  |
 | `src/components/kit.tsx`                   | DesignStack component recipes (Button, Badge, Input, Tabs…)    |
 | `src/components/growth-theme.css`          | `growth-scope` / `growth-context` alias mapping                |
 | `src/components/growth-education.tsx`      | Guide me (Driver.js) and the colour key                        |
@@ -67,7 +67,7 @@ Paste a screenshot, video or link and follow [the reference workflow](docs/refer
 
 ## Design system
 
-Tokens follow DesignStack's Tailwind theme (`tailwind-config/_default-theme.scss` in `browserstack/design`): `base` gray for surfaces, text and borders, `brand` blue for primary actions, links and focus, `attention` amber for the growth palette, plus `danger`, `success` and `info`; 4/6/8px radii, DesignStack shadows and Inter. Edit `src/tokens.json`, then run:
+Tokens follow DesignStack's Tailwind theme (`tailwind-config/_default-theme.scss` in `browserstack/design`): `base` gray for surfaces, text and borders, `brand` blue for primary actions, links and focus, `attention` amber for warnings, plus `danger`, `success` and `info`, and the library's lemon `yellow` ramp for growth components; 4/6/8px radii, DesignStack shadows and Inter. Edit `src/tokens.json`, then run:
 
 ```bash
 npm run tokens:build
@@ -77,11 +77,11 @@ npm run tokens:build
 npm run tokens:check
 ```
 
-Use semantic utilities (`bg-card`, `text-muted-foreground`, `border-border`, `bg-primary`…) rather than raw palette shades. `growth-scope` and `growth-context` only switch aliases; every boundary also paints its own surface and foreground. See [Colour tokens](docs/tokens.md).
+Use semantic utilities (`bg-card`, `text-muted-foreground`, `border-border`, `bg-primary`…) rather than raw palette shades. `growth-scope` and `growth-context` only switch aliases; every boundary also paints its own surface and foreground. Dark mode overrides live in `themes.dark` in `src/tokens.json`; `src/theme.ts` owns the toggle. See [Colour tokens](docs/tokens.md).
 
 ## Original references
 
-The Notion and Steam recordings and the GitHub event screenshot are public and ship in `public/references/`. Private account captures (ElevenLabs, Cloudflare, Gamma, Tally, Linear) stay in the gitignored `local-references/` folder and are served only by the development server. They are never committed or built into `dist/`; the published site shows a short private-capture notice in their place.
+The Notion and Steam recordings and the GitHub event screenshot are public and ship in `public/references/`. Private account captures (ElevenLabs, Cloudflare, Gamma, Tally, Linear) stay in the gitignored `local-references/` folder and are served by the development server. They are never committed or built into `dist/`; the public site shows a short notice in their place. `npm run build:claude` copies the allowlisted screenshots present in `local-references/` into `dist-claude/` for Anuj's private Claude artifact.
 
 ## Publishing
 

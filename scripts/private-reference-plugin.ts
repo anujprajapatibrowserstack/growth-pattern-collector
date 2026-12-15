@@ -1,3 +1,4 @@
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { readFile, realpath } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import type { Plugin } from "vite";
@@ -231,6 +232,58 @@ export function privateReferencePlugin(): Plugin {
           send(404, "Reference unavailable on this device.");
         }
       });
+    },
+  };
+}
+
+/**
+ * Which private captures this build can show. The dev server serves them all.
+ * The public build includes none. The private Claude artifact build
+ * (VITE_INCLUDE_PRIVATE=1, authorized by Anuj) copies the allowlisted
+ * screenshots present in local-references/ into the bundle; downloads and
+ * unlisted files never ship.
+ */
+export function privateReferenceIncludes(): Plugin {
+  let included: { path: string; file: string }[] = [];
+  return {
+    name: "blueprint-private-reference-includes",
+    config(config, env) {
+      const root = resolve(config.root ?? process.cwd());
+      if (env.command === "serve")
+        return { define: { __PRIVATE_REFERENCES__: "null" } };
+      included = [];
+      if (process.env.VITE_INCLUDE_PRIVATE === "1") {
+        for (const source of sources) {
+          const directory = resolve(root, "local-references", source.id);
+          if (!existsSync(directory)) continue;
+          const actualDirectory = realpathSync(directory);
+          for (const name of [...source.screenshots].sort()) {
+            const candidate = resolve(directory, name);
+            if (!existsSync(candidate)) continue;
+            const file = realpathSync(candidate);
+            if (dirname(file) !== actualDirectory) continue;
+            included.push({
+              path: `__private-references/${source.id}/${name}`,
+              file,
+            });
+          }
+        }
+      }
+      return {
+        define: {
+          __PRIVATE_REFERENCES__: JSON.stringify(
+            included.map((entry) => entry.path),
+          ),
+        },
+      };
+    },
+    generateBundle() {
+      for (const entry of included)
+        this.emitFile({
+          type: "asset",
+          fileName: entry.path,
+          source: readFileSync(entry.file),
+        });
     },
   };
 }

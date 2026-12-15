@@ -12,9 +12,9 @@ Keep surrounding functional UI as product context, even when it supports the sam
 
 ## Data and display contract
 
-Keep design intent in the experiment's typed registry metadata as `growth: GrowthIntent` so the index and detail views share one record. `src/growth/taxonomy.ts` owns the schema and definitions, and `src/components/design-intent.tsx` renders the shared record. Use plain language and shared DesignStack tokens; do not imply nutritional quantities, scores, or measured impact.
+Keep design intent in the experiment's typed registry metadata as `growth: GrowthIntent` so the index filters and search share one record. `src/growth/taxonomy.ts` owns the schema and definitions. Use plain language and shared DesignStack tokens; do not imply nutritional quantities, scores, or measured impact.
 
-The index presents the goal beside the source and added-date pills without a large table competing with the preview. A **Design intent** disclosure contains the full record, including reasoning and measurement limits. Display labels may be clearer than internal property names; the taxonomy's meaning remains unchanged.
+The interface shows only the primary goal: as the funnel-stage cards on the index and a yellow goal badge on cards and pattern pages. The full record stays in the registry and the experiment notes; it is not displayed (simplified on 15 December 2026 at Anuj's request). Display labels may be clearer than internal property names; the taxonomy's meaning remains unchanged.
 
 Each field label uses one 16px Lucide icon from the existing icon system: Target for Goal, GitBranch for Also supports, Users for Audience, Route for Journey, Cog for Mechanism, PanelsTopLeft for Format, and ChartColumn for Proposed measure. Keep the visible label text, use the muted foreground token, and hide the decorative icon from assistive technology. The shared component owns this mapping across the index, experiment pages, and definitions.
 
@@ -29,7 +29,7 @@ Each field label uses one 16px Lucide icon from the existing icon system: Target
 | Proposed measure     | A proposed observable outcome tied to the intended behavior. Distinguish it from a measured result; avoid relying on clicks alone when later value matters. |
 | Reasoning (footnote) | Why the classification fits, what the reference establishes, and what remains an interpretation or hypothesis.                                              |
 
-The registry field names are `primary`, `secondary`, `audience`, `journey`, `mechanisms`, `format`, `measure`, and `basis`. Explain provisional classifications and measurement limits with the expanded record. Render `basis` as a plain footnote, not another nested disclosure. A reference shows an interface and some behavior; it does not establish its actual business objective, causal effect, or performance. Use a short, plain statement that these are interpretations and the proposed measures have not been tested.
+The registry field names are `primary`, `secondary`, `audience`, `journey`, `mechanisms`, `format`, `measure`, and `basis`. Explain provisional classifications and measurement limits in `basis`. A reference shows an interface and some behavior; it does not establish its actual business objective, causal effect, or performance. Use a short, plain statement that these are interpretations and the proposed measures have not been tested.
 
 ## Three overarching outcomes
 

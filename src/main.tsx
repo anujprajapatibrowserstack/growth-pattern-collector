@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import "@fontsource-variable/inter";
 import "./index.css";
 import { installInMemoryLinks, onRouteChange } from "./route";
+import { initTheme } from "./theme";
 
 const ExperimentsApp = React.lazy(() =>
   import("./experiments/app").then((module) => ({
@@ -17,6 +18,7 @@ function Root() {
   return <ExperimentsApp key={view} />;
 }
 
+initTheme();
 installInMemoryLinks();
 
 // The patterns index is the only page. Older ?view=kit, ?view=guide and
